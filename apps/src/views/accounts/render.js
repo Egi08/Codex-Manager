@@ -80,7 +80,7 @@ let currentHandlers = null;
 
 export { handleAccountRowsClick, handleAccountRowsChange, renderAccountsRefreshProgress };
 
-// 渲染账号列表
+// Render account list
 export function renderAccounts({
   onUpdateSort,
   onOpenUsage,
@@ -109,7 +109,7 @@ export function renderAccounts({
     });
     syncAccountSelectionControls([]);
     const hasAccounts = state.accountList.length > 0;
-    const message = hasAccounts ? "当前筛选条件下无结果" : "暂无账号";
+    const message = hasAccounts ? "There are no results under the current filter conditions" : "No account yet";
     removeAllAccountRows();
     renderEmptyRow(message);
     return;

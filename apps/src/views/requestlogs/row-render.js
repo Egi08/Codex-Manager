@@ -94,11 +94,11 @@ export function createRequestLogRow(item, index, helpers) {
   pathText.textContent = displayPath || item.requestPath || "-";
   const pathTitle = [];
   if (displayPath) {
-    pathTitle.push(`显示: ${displayPath}`);
+    pathTitle.push(`show: ${displayPath}`);
   }
   const recordedPath = String(item?.requestPath || "").trim();
   if (recordedPath && recordedPath !== displayPath) {
-    pathTitle.push(`记录: ${recordedPath}`);
+    pathTitle.push(`Record: ${recordedPath}`);
   }
   if (routeMetaParts.length > 0) {
     pathTitle.push(...routeMetaParts);
@@ -107,8 +107,8 @@ export function createRequestLogRow(item, index, helpers) {
   const copyBtn = document.createElement("button");
   copyBtn.className = "ghost path-copy";
   copyBtn.type = "button";
-  copyBtn.textContent = "复制";
-  copyBtn.title = "复制请求路径";
+  copyBtn.textContent = "copy";
+  copyBtn.title = "Copy request path";
   copyBtn.dataset.logIndex = String(index);
   pathMainRow.appendChild(pathText);
   pathMainRow.appendChild(copyBtn);
@@ -174,7 +174,7 @@ export function renderEmptyRequestLogs(rowsEl, columnCount) {
   const row = document.createElement("tr");
   const cell = document.createElement("td");
   cell.colSpan = columnCount;
-  cell.textContent = "暂无请求日志";
+  cell.textContent = "No request log yet";
   row.appendChild(cell);
   rowsEl.appendChild(row);
 }

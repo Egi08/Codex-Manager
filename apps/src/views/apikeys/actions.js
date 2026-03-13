@@ -50,7 +50,7 @@ export function populateApiKeyModelSelect(options = {}) {
 
     const followOption = document.createElement("option");
     followOption.value = "";
-    followOption.textContent = "跟随请求模型（不覆盖）";
+    followOption.textContent = "Follow request model (not overridden)";
     dom.inputApiKeyModel.appendChild(followOption);
 
     (state.apiModelOptions || []).forEach((model) => {
@@ -65,7 +65,7 @@ export function populateApiKeyModelSelect(options = {}) {
   populateReasoningSelect(force);
 }
 
-// 打开 API Key 弹窗
+// Open API Key Pop-up window
 export function openApiKeyModal() {
   dom.modalApiKey.classList.add("active");
   dom.inputApiKeyName.value = "";
@@ -90,7 +90,7 @@ export function openApiKeyModal() {
   dom.apiKeyValue.value = "";
 }
 
-// 关闭 API Key 弹窗
+// closure API Key Pop-up window
 export function closeApiKeyModal() {
   dom.modalApiKey.classList.remove("active");
   if (dom.inputApiKeyModel) {

@@ -182,7 +182,7 @@ test("applyRouteStrategyToService saves resolved strategy and updates UI state",
   assert.equal(calls.toggles, 1);
   assert.deepEqual(sinks.routeSaved, ["balanced"]);
   assert.deepEqual(sinks.routeSelected, ["balanced"]);
-  assert.equal(calls.toasts.at(-1)?.message, "已切换为balanced");
+  assert.equal(calls.toasts.at(-1)?.message, "Switched tobalanced");
 });
 
 test("syncRuntimeSettingsForCurrentProbe only resyncs when service probe changes", async () => {

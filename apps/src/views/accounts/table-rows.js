@@ -49,7 +49,7 @@ function createSelectCell(account) {
   checkbox.className = "account-select-checkbox";
   checkbox.setAttribute("data-field", ACCOUNT_FIELD_SELECT);
   checkbox.checked = isAccountSelected(account?.id);
-  checkbox.setAttribute("aria-label", `选择账号 ${account?.label || account?.id || ""}`);
+  checkbox.setAttribute("aria-label", `Select account ${account?.label || account?.id || ""}`);
   cellSelect.appendChild(checkbox);
   return cellSelect;
 }
@@ -87,7 +87,7 @@ function createAccountCell(account, accountDerived) {
     || usage?.secondaryWindowMinutes != null;
 
   if (hasPrimaryWindow) {
-    const primaryLabel = formatLimitLabel(usage?.windowMinutes, "5小时");
+    const primaryLabel = formatLimitLabel(usage?.windowMinutes, "5 hours");
     mini.appendChild(
       renderMiniUsageLine(primaryLabel, primaryRemain, false),
     );
@@ -95,7 +95,7 @@ function createAccountCell(account, accountDerived) {
 
   if (hasSecondaryWindow) {
     mini.appendChild(
-      renderMiniUsageLine("7天", secondaryRemain, true),
+      renderMiniUsageLine("7 days", secondaryRemain, true),
     );
   }
   accountWrap.appendChild(mini);
@@ -127,7 +127,7 @@ function createUpdatedCell(usage) {
   const cellUpdated = document.createElement("td");
   cellUpdated.className = "account-col-updated";
   const updatedText = document.createElement("strong");
-  updatedText.textContent = usage && usage.capturedAt ? formatTs(usage.capturedAt) : "未知";
+  updatedText.textContent = usage && usage.capturedAt ? formatTs(usage.capturedAt) : "unknown";
   cellUpdated.appendChild(updatedText);
   return cellUpdated;
 }
@@ -141,13 +141,13 @@ function createActionsCell(isDeletable) {
   btn.className = "secondary";
   btn.type = "button";
   btn.setAttribute("data-action", ACCOUNT_ACTION_OPEN_USAGE);
-  btn.textContent = "用量查询";
+  btn.textContent = "Usage query";
   actionsWrap.appendChild(btn);
   const setCurrent = document.createElement("button");
   setCurrent.className = "secondary";
   setCurrent.type = "button";
   setCurrent.setAttribute("data-action", ACCOUNT_ACTION_SET_CURRENT);
-  setCurrent.textContent = "切到当前";
+  setCurrent.textContent = "Cut to present";
   actionsWrap.appendChild(setCurrent);
 
   if (isDeletable) {
@@ -155,7 +155,7 @@ function createActionsCell(isDeletable) {
     del.className = "danger";
     del.type = "button";
     del.setAttribute("data-action", ACCOUNT_ACTION_DELETE);
-    del.textContent = "删除";
+    del.textContent = "delete";
     actionsWrap.appendChild(del);
   }
   cellActions.appendChild(actionsWrap);
@@ -169,7 +169,7 @@ function syncSetCurrentButton(actionsWrap, status) {
   const level = status?.level;
   const disabled = level === "warn" || level === "bad";
   btn.disabled = disabled;
-  btn.title = disabled ? `账号当前不可用（${status?.text || "不可用"}），不参与网关选路` : "锁定为当前账号（异常前持续优先使用）";
+  btn.title = disabled ? `Account is currently unavailable (${status?.text || "Not available"}), does not participate in gateway routing` : "Locked to the current account (continue to be used first before exception)";
 }
 
 export function renderEmptyRow(message) {
@@ -188,7 +188,7 @@ function renderAccountRow(account, accountDerivedMap, { onDelete }) {
     usage: null,
     primaryRemain: null,
     secondaryRemain: null,
-    status: { text: "未知", level: "unknown" },
+    status: { text: "unknown", level: "unknown" },
   };
 
   row.appendChild(createSelectCell(account));
@@ -218,7 +218,7 @@ export function removeAllAccountRows() {
 
 function updateStatusTag(node, status) {
   if (!node) return;
-  const next = status || { text: "未知", level: "unknown" };
+  const next = status || { text: "unknown", level: "unknown" };
   node.textContent = next.text;
   node.className = "status-tag";
   if (next.level === "ok") node.classList.add("status-ok");
@@ -237,11 +237,11 @@ function updateMiniUsage(mini, usage, primaryRemain, secondaryRemain) {
 
   mini.textContent = "";
   if (hasPrimaryWindow) {
-    const primaryLabel = formatLimitLabel(safeUsage?.windowMinutes, "5小时");
+    const primaryLabel = formatLimitLabel(safeUsage?.windowMinutes, "5 hours");
     mini.appendChild(renderMiniUsageLine(primaryLabel, primaryRemain ?? null, false));
   }
   if (hasSecondaryWindow) {
-    mini.appendChild(renderMiniUsageLine("7天", secondaryRemain ?? null, true));
+    mini.appendChild(renderMiniUsageLine("7 days", secondaryRemain ?? null, true));
   }
 }
 
@@ -253,7 +253,7 @@ function ensureDeleteButton(actionsWrap) {
   del.className = "danger";
   del.type = "button";
   del.setAttribute("data-action", ACCOUNT_ACTION_DELETE);
-  del.textContent = "删除";
+  del.textContent = "delete";
   actionsWrap.appendChild(del);
   return del;
 }
@@ -277,7 +277,7 @@ function updateAccountRow(row, account, accountDerivedMap, { onDelete }) {
     usage: null,
     primaryRemain: null,
     secondaryRemain: null,
-    status: { text: "未知", level: "unknown" },
+    status: { text: "unknown", level: "unknown" },
   };
 
   const selectInput = row.querySelector?.(`input[data-field='${ACCOUNT_FIELD_SELECT}']`);
@@ -315,7 +315,7 @@ function updateAccountRow(row, account, accountDerivedMap, { onDelete }) {
   if (updatedStrong) {
     updatedStrong.textContent = accountDerived.usage && accountDerived.usage.capturedAt
       ? formatTs(accountDerived.usage.capturedAt)
-      : "未知";
+      : "unknown";
   }
 
   const actionsCell = row.querySelector?.(".account-col-actions");

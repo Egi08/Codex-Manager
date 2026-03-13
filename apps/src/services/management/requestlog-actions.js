@@ -11,28 +11,28 @@ export function createRequestLogActions({
 }) {
   async function handleClearRequestLogs() {
     const confirmed = await showConfirmDialog({
-      title: "清空请求日志",
-      message: "确定清空请求日志吗？该操作不可撤销。",
-      confirmText: "清空",
-      cancelText: "取消",
+      title: "Clear request log",
+      message: "Are you sure you want to clear the request log? This action cannot be undone.",
+      confirmText: "Clear",
+      cancelText: "Cancel",
     });
     if (!confirmed) return;
-    await withButtonBusy(dom.clearRequestLogs, "清空中...", async () => {
+    await withButtonBusy(dom.clearRequestLogs, "Clear the air...", async () => {
       const ok = await ensureConnected();
       if (!ok) return;
       try {
         const res = await clearRequestLogs();
         if (res && res.ok === false) {
-          showToast(res.error || "清空日志失败", "error");
+          showToast(res.error || "Failed to clear logs", "error");
           return;
         }
         const applied = await refreshRequestLogs(state.requestLogQuery, { latestOnly: true });
         if (applied !== false) {
           renderRequestLogs();
         }
-        showToast("请求日志已清空");
+        showToast("The request log has been cleared");
       } catch (err) {
-        showToast(`清空日志失败：${err instanceof Error ? err.message : String(err)}`, "error");
+        showToast(`Failed to clear log:${err instanceof Error ? err.message : String(err)}`, "error");
       }
     });
   }

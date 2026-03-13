@@ -75,7 +75,7 @@ test("buildAccountDerivedMap marks inactive account as unavailable before usage 
 
   const derived = buildAccountDerivedMap(accounts, usage);
   assert.equal(derived.get("a")?.status?.level, "bad");
-  assert.equal(derived.get("a")?.status?.text, "不可用");
+  assert.equal(derived.get("a")?.status?.text, "Not available");
 });
 
 

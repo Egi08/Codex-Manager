@@ -136,7 +136,7 @@ function mergeImportBatchResult(summary, batchResult, batchOffset) {
   for (const item of errors) {
     summary.errors.push({
       index: batchOffset + Math.max(1, Number(item?.index || 1)),
-      message: String(item?.message || "未知错误"),
+      message: String(item?.message || "unknown error"),
     });
   }
 }
@@ -246,7 +246,7 @@ export function createAccountActions({
     refreshSectionInFlight = (async () => {
       const ok = await refreshAccountsAndUsage();
       if (!ok) {
-        showToast("账号数据刷新失败，请稍后重试", "error");
+        showToast("Account data refresh failed, please try again later.", "error");
         return false;
       }
       renderAccountsView();
@@ -292,7 +292,7 @@ export function createAccountActions({
         result.failed += 1;
         result.errors.push({
           accountId,
-          message: String(response?.error || "删除失败"),
+          message: String(response?.error || "Delete failed"),
         });
       } catch (err) {
         result.failed += 1;
@@ -313,12 +313,12 @@ export function createAccountActions({
     if (!ok) return;
     const res = await api.serviceAccountUpdate(accountId, sort);
     if (res && res.ok === false) {
-      showToast(res.error || "排序更新失败", "error");
+      showToast(res.error || "Sort update failed", "error");
       return;
     }
     const refreshed = await refreshAccountsAndUsage({ includeUsage: false });
     if (!refreshed) {
-      showToast("账号排序已更新，但列表刷新失败，请稍后重试", "error");
+      showToast("The account sorting has been updated, but the list refresh failed, please try again later.", "error");
       return;
     }
     renderAccountsView();
@@ -327,10 +327,10 @@ export function createAccountActions({
   async function deleteAccount(account) {
     if (!account || !account.id) return;
     const confirmed = await showConfirmDialog({
-      title: "删除账号",
-      message: `确定删除账号 ${account.label} 吗？删除后不可恢复。`,
-      confirmText: "删除",
-      cancelText: "取消",
+      title: "Delete account",
+      message: `Confirm to delete account ${account.label} ? It cannot be recovered after deletion.`,
+      confirmText: "delete",
+      cancelText: "Cancel",
     });
     if (!confirmed) return;
     await enqueueAccountOp(async () => {
@@ -343,15 +343,15 @@ export function createAccountActions({
           await refreshAccountsSection();
           return;
         }
-        const msg = fallback && fallback.error ? fallback.error : "删除失败";
+        const msg = fallback && fallback.error ? fallback.error : "Delete failed";
         showToast(msg, "error");
         return;
       }
       if (res && res.ok) {
         await refreshAccountsSection();
-        showToast("账号已删除");
+        showToast("Account has been deleted");
       } else {
-        const msg = res && res.error ? res.error : "删除失败";
+        const msg = res && res.error ? res.error : "Delete failed";
         showToast(msg, "error");
       }
     });
@@ -366,18 +366,18 @@ export function createAccountActions({
       const usage = usageList.find((item) => item && item.accountId === account.id) || null;
       const status = calcAvailability(usage, account);
       if (status.level === "warn" || status.level === "bad") {
-        showToast(`账号当前不可用（${status.text}），无法锁定`, "error");
+        showToast(`Account is currently unavailable (${status.text}), unable to lock`, "error");
         return;
       }
       const res = await api.serviceGatewayManualAccountSet(account.id);
       if (res && res.ok === false) {
-        showToast(res.error || "锁定当前账号失败", "error");
+        showToast(res.error || "Failed to lock current account", "error");
         return;
       }
       if (state && typeof state === "object") {
         state.manualPreferredAccountId = account.id;
       }
-      showToast(`已锁定 ${account.label || account.id}，异常前将持续优先使用`);
+      showToast(`locked ${account.label || account.id}, will continue to be used first before exception.`);
       renderAccountsView?.();
       renderCurrentPageView?.();
     });
@@ -386,14 +386,14 @@ export function createAccountActions({
   async function deleteSelectedAccounts() {
     const selectedIds = Array.from(ensureSelectedAccountIdSet(state)).filter(Boolean);
     if (!selectedIds.length) {
-      showToast("请先勾选要删除的账号", "error");
+      showToast("Please check the account you want to delete first", "error");
       return;
     }
     const confirmed = await showConfirmDialog({
-      title: "批量删除账号",
-      message: `确定删除选中的 ${selectedIds.length} 个账号吗？删除后不可恢复。`,
-      confirmText: "删除",
-      cancelText: "取消",
+      title: "Delete accounts in batches",
+      message: `Confirm to delete selected ${selectedIds.length} An account? It cannot be recovered after deletion.`,
+      confirmText: "delete",
+      cancelText: "Cancel",
     });
     if (!confirmed) return;
 
@@ -425,18 +425,18 @@ export function createAccountActions({
       await refreshAccountsSection();
 
       if (deleted > 0 && failed === 0) {
-        showToast(`已删除 ${deleted} 个账号`);
+        showToast(`Deleted ${deleted} accounts`);
         return;
       }
       if (deleted > 0) {
-        showToast(`已删除 ${deleted} 个账号，失败 ${failed} 个`);
+        showToast(`Deleted ${deleted} account, failed ${failed} indivual`);
       } else {
-        showToast(`未删除账号，失败 ${failed} 个`, "error");
+        showToast(`Account not deleted, failed ${failed} indivual`, "error");
       }
       if (errors.length > 0) {
         const first = errors[0];
         showToast(
-          `首个失败账号 ${String(first?.accountId || "-")}: ${String(first?.message || "未知错误")}`,
+          `First failed account ${String(first?.accountId || "-")}: ${String(first?.message || "unknown error")}`,
           "error",
         );
       }
@@ -445,10 +445,10 @@ export function createAccountActions({
 
   async function deleteUnavailableFreeAccounts() {
     const confirmed = await showConfirmDialog({
-      title: "一键移除不可用免费账号",
-      message: "将删除当前不可用且识别为免费计划的账号，此操作不可恢复。是否继续？",
-      confirmText: "立即移除",
-      cancelText: "取消",
+      title: "Remove unavailable free accounts with one click",
+      message: "Accounts that are currently unavailable and identified as free plans will be deleted and this operation is irreversible. Continue?",
+      confirmText: "Remove now",
+      cancelText: "Cancel",
     });
     if (!confirmed) return;
 
@@ -467,12 +467,12 @@ export function createAccountActions({
 
       if (deleted > 0) {
         showToast(
-          `已移除 ${deleted} 个不可用免费账号（扫描${scanned}，可用跳过${skippedAvailable}，非免费跳过${skippedNonFree}）`,
+          `Removed ${deleted} unavailable free accounts (scan${scanned}, can be skipped${skippedAvailable}, non-free skip${skippedNonFree})`,
         );
         return;
       }
       showToast(
-        `未移除账号（扫描${scanned}，可用${skippedAvailable}，非免费${skippedNonFree}，缺用量${skippedMissingUsage}，缺令牌${skippedMissingToken}）`,
+        `Account not removed (scan${scanned}, available${skippedAvailable}, not free${skippedNonFree}, lack of dosage${skippedMissingUsage}, missing token${skippedMissingToken})`,
       );
     });
   }
@@ -483,14 +483,14 @@ export function createAccountActions({
       if (!ok) return;
       const result = await api.serviceAccountExportByAccountFiles();
       if (result?.canceled) {
-        showToast("已取消导出");
+        showToast("Export canceled");
         return;
       }
       const exported = Number(result?.exported || 0);
       const skippedMissingToken = Number(result?.skippedMissingToken || 0);
       const outputDir = String(result?.outputDir || "").trim();
-      const outputHint = outputDir ? `，目录：${outputDir}` : "";
-      showToast(`导出完成：${exported} 个账号${skippedMissingToken > 0 ? `，跳过${skippedMissingToken}个` : ""}${outputHint}`);
+      const outputHint = outputDir ? `,Table of contents:${outputDir}` : "";
+      showToast(`Export completed:${exported} accounts${skippedMissingToken > 0 ? `,jump over${skippedMissingToken}indivual` : ""}${outputHint}`);
     });
   }
 
@@ -500,7 +500,7 @@ export function createAccountActions({
       .filter(Boolean)
       .map((item) => normalizeImportContentForCompatibility(item));
     if (!normalizedContents.length) {
-      showToast("未读取到可导入内容", "error");
+      showToast("No importable content found", "error");
       return;
     }
 
@@ -513,7 +513,7 @@ export function createAccountActions({
           async (batchContents) => {
             const batchResult = await api.serviceAccountImport(batchContents);
             if (batchResult && batchResult.error) {
-              throw new Error(batchResult.error || "导入失败");
+              throw new Error(batchResult.error || "Import failed");
             }
             return batchResult;
           },
@@ -529,13 +529,13 @@ export function createAccountActions({
 
       await refreshAccountsSection();
       const sourceSuffix = sourceLabel ? `（${sourceLabel}）` : "";
-      showToast(`导入完成${sourceSuffix}：共${total}，新增${created}，更新${updated}，失败${failed}`);
+      showToast(`Import completed${sourceSuffix}:common${total}, add${created},renew${updated},fail${failed}`);
       await nextPaintTick();
       if (failed > 0 && Array.isArray(res?.errors) && res.errors.length > 0) {
         const first = res.errors[0];
         const index = Number(first?.index || 0);
-        const message = String(first?.message || "未知错误");
-        showToast(`首个失败项 #${index}: ${message}`, "error");
+        const message = String(first?.message || "unknown error");
+        showToast(`first failed item #${index}: ${message}`, "error");
       }
     });
   }
@@ -546,12 +546,12 @@ export function createAccountActions({
     const ok = await ensureConnected();
     if (!ok) return;
 
-    // 中文注释：多文件/大文件读取时，避免 Promise.all 同时触发所有 file.text() 导致 UI 抖动或卡顿。
-    // 这里改为顺序读取，并在关键阶段让出一次绘制机会。
+    // Chinese annotation: multiple files/When reading large files, avoid Promise.all Trigger all at the same time file.text() lead to UI Jitter or stuttering.
+    // Here it is changed to sequential reading and a drawing opportunity is given at the critical stage.
     const totalBytes = files.reduce((sum, file) => sum + Math.max(0, Number(file?.size || 0)), 0);
     const shouldShowProgressToast = files.length > 1 || totalBytes >= 2 * 1024 * 1024;
     if (shouldShowProgressToast) {
-      showToast(`正在读取并导入账号（${files.length} 个文件）...`);
+      showToast(`Reading and importing accounts (${files.length} files)...`);
     }
     await nextPaintTick();
 
@@ -577,7 +577,7 @@ export function createAccountActions({
     }
 
     await nextPaintTick();
-    await submitImportedContents(contents, `${files.length} 个文件`);
+    await submitImportedContents(contents, `${files.length} files`);
   }
 
   async function importAccountsFromDirectory() {
@@ -592,7 +592,7 @@ export function createAccountActions({
       return;
     }
     if (result?.canceled) {
-      showToast("已取消导入");
+      showToast("Import canceled");
       return;
     }
     const contents = Array.isArray(result?.contents) ? result.contents : [];
@@ -600,13 +600,13 @@ export function createAccountActions({
     const directoryPath = String(result?.directoryPath || "").trim();
     if (!contents.length) {
       const pathHint = directoryPath ? `：${directoryPath}` : "";
-      showToast(`所选文件夹下未找到可导入的 JSON 文件${pathHint}`, "error");
+      showToast(`No importable files were found in the selected folder. JSON document${pathHint}`, "error");
       return;
     }
 
-    showToast(`正在导入文件夹（${fileCount} 个 JSON 文件）...`);
+    showToast(`正在导入文件夹（${fileCount} indivual JSON document)...`);
     await nextPaintTick();
-    await submitImportedContents(contents, `${fileCount} 个 JSON 文件`);
+    await submitImportedContents(contents, `${fileCount} indivual JSON document`);
   }
 
   return {

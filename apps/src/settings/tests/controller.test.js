@@ -52,7 +52,7 @@ test("createSettingsController normalizes loaded snapshot and updates state.serv
       envOverrideCatalog: [
         {
           key: "CODEXMANAGER_PROXY_URL",
-          label: "上游代理",
+          label: "upstream agent",
           defaultValue: "",
           scope: "service",
           applyMode: "hot",

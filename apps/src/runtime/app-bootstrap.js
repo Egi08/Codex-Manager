@@ -31,11 +31,11 @@ export function createBootstrapRunner(deps) {
   } = deps;
 
   return async function bootstrap() {
-    setStartupMask(true, "正在初始化界面...");
+    setStartupMask(true, "Initializing interface...");
     setStatus("", false);
     await loadAppSettings();
     const browserMode = applyBrowserModeUi();
-    setServiceHint(browserMode ? "浏览器模式：请先启动 codexmanager-service" : "请输入端口并点击启动", false);
+    setServiceHint(browserMode ? "Browser mode: Please activate first codexmanager-service" : "Please enter the port and click Start", false);
     renderThemeButtons();
     const initialSettings = getAppSettingsSnapshot();
     restoreTheme(initialSettings.theme);

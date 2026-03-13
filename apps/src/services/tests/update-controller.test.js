@@ -49,7 +49,7 @@ test("handleCheckUpdateClick updates button label when a new version can be prep
 
   await controller.handleCheckUpdateClick();
 
-  assert.equal(dom.checkUpdate.textContent, "更新到 v0.1.8");
-  assert.equal(dom.updateStatusText.textContent, "发现新版本 v0.1.8，再次点击可更新");
-  assert.equal(toasts.at(-1), "发现新版本 v0.1.8，再次点击可更新");
+  assert.equal(dom.checkUpdate.textContent, "updated to v0.1.8");
+  assert.equal(dom.updateStatusText.textContent, "new version found v0.1.8, click again to update");
+  assert.equal(toasts.at(-1), "new version found v0.1.8, click again to update");
 });

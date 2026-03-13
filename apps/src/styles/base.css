@@ -265,7 +265,7 @@ select:focus-visible {
   outline-offset: 2px;
 }
 
-/* Dark 主题对现有亮色组件做定向压暗，避免变量切换后仍保留白底。 */
+/* Dark The theme performs directional darkening on existing bright components to prevent the white background from remaining after variable switching. */
 body[data-theme="dark"] .top-nav,
 body[data-theme="dark"] .pill-nav,
 body[data-theme="dark"] .theme-panel,

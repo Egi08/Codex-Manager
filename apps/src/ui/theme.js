@@ -1,15 +1,15 @@
 const THEME_OPTIONS = [
-  { id: "tech", label: "科技蓝" },
-  { id: "dark", label: "暗夜黑" },
-  { id: "business", label: "商务金" },
-  { id: "mint", label: "薄荷绿" },
-  { id: "sunset", label: "晚霞橙" },
-  { id: "grape", label: "葡萄紫" },
-  { id: "ocean", label: "海湾青" },
-  { id: "forest", label: "松林绿" },
-  { id: "rose", label: "玫瑰粉" },
-  { id: "slate", label: "石板灰" },
-  { id: "aurora", label: "极光青" },
+  { id: "tech", label: "Technology blue" },
+  { id: "dark", label: "dark night black" },
+  { id: "business", label: "Business gold" },
+  { id: "mint", label: "mint green" },
+  { id: "sunset", label: "sunset orange" },
+  { id: "grape", label: "Grape purple" },
+  { id: "ocean", label: "Bay green" },
+  { id: "forest", label: "pine forest green" },
+  { id: "rose", label: "rose pink" },
+  { id: "slate", label: "slate gray" },
+  { id: "aurora", label: "Aurora Blue" },
 ];
 
 export function createThemeController({ dom, onThemeChange = null }) {
@@ -38,7 +38,7 @@ export function createThemeController({ dom, onThemeChange = null }) {
     }
     if (dom.themeToggle) {
       const activeTheme = THEME_OPTIONS.find((item) => item.id === nextTheme);
-      dom.themeToggle.textContent = activeTheme ? `主题 · ${activeTheme.label}` : "主题";
+      dom.themeToggle.textContent = activeTheme ? `theme · ${activeTheme.label}` : "theme";
     }
     return nextTheme;
   }

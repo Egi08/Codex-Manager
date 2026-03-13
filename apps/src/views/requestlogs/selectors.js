@@ -56,7 +56,7 @@ export function resolveDisplayRequestPath(item) {
 export function sanitizeUpstreamDisplay(upstreamUrl) {
   const raw = String(upstreamUrl || "").trim();
   if (!raw) return "";
-  if (raw === "默认" || raw === "本地" || raw === "自定义") {
+  if (raw === "default" || raw === "local" || raw === "Customize") {
     return raw;
   }
   const lower = raw.toLowerCase();
@@ -66,7 +66,7 @@ export function sanitizeUpstreamDisplay(upstreamUrl) {
     || lower.includes("0.0.0.0")
     || lower.includes("[::1]")
   ) {
-    return "本地";
+    return "local";
   }
   if (
     lower.includes("chatgpt.com")
@@ -74,9 +74,9 @@ export function sanitizeUpstreamDisplay(upstreamUrl) {
     || lower.includes("api.openai.com")
     || lower.includes("/backend-api/codex")
   ) {
-    return "默认";
+    return "default";
   }
-  return "自定义";
+  return "Customize";
 }
 
 export function buildRequestRouteMeta(item, displayPath) {
@@ -85,13 +85,13 @@ export function buildRequestRouteMeta(item, displayPath) {
   const responseAdapter = String(item?.responseAdapter || "").trim();
   const upstreamDisplay = sanitizeUpstreamDisplay(item?.upstreamUrl);
   if (adaptedPath && adaptedPath !== displayPath) {
-    parts.push(`转发 ${adaptedPath}`);
+    parts.push(`Forward ${adaptedPath}`);
   }
   if (responseAdapter) {
-    parts.push(`适配 ${responseAdapter}`);
+    parts.push(`adaptation ${responseAdapter}`);
   }
   if (upstreamDisplay) {
-    parts.push(`上游 ${upstreamDisplay}`);
+    parts.push(`upstream ${upstreamDisplay}`);
   }
   return parts;
 }
@@ -114,7 +114,7 @@ export function buildRequestLogIdentity(item, fallbackIndex) {
   if (item && typeof item === "object" && item.id != null && String(item.id).trim()) {
     return String(item.id);
   }
-  // 中文注释：identity 用于“增量追加”判断，避免把 error/path 等长字段拼进 key 导致大量分配与 GC。
+  // Chinese note:identity used for“incremental append”judge, avoid error/path Equal length fields spelling key resulting in large allocations and GC.
   return [
     item?.createdAt ?? "",
     item?.method ?? "",

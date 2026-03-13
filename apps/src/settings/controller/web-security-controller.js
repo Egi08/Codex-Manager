@@ -10,8 +10,8 @@ export function createWebSecurityController(deps = {}) {
 
   function buildWebAccessPasswordStatusText(configured) {
     return configured
-      ? "当前已启用 Web 访问密码。修改后会立即覆盖旧密码。"
-      : "当前未启用 Web 访问密码。";
+      ? "Currently enabled Web Access password. The old password will be overwritten immediately after modification."
+      : "Not currently enabled Web Access password.";
   }
 
   function updateWebAccessPasswordState(configured) {
@@ -91,11 +91,11 @@ export function createWebSecurityController(deps = {}) {
     const pair = readWebAccessPasswordPair(source);
     const password = pair.password.trim();
     if (!password) {
-      showToast("请输入 Web 访问密码；如需关闭保护请点击清除", "error");
+      showToast("Please enter Web Access password; if you need to turn off protection, click Clear", "error");
       return false;
     }
     if (pair.password !== pair.confirm) {
-      showToast("两次输入的 Web 访问密码不一致", "error");
+      showToast("Entered twice Web Access passwords are inconsistent", "error");
       return false;
     }
     try {
@@ -107,10 +107,10 @@ export function createWebSecurityController(deps = {}) {
       if (source === "quick") {
         closeWebSecurityModal();
       }
-      showToast("Web 访问密码已保存");
+      showToast("Web Access password saved");
       return true;
     } catch (err) {
-      showToast(`保存失败：${normalizeErrorMessage(err)}`, "error");
+      showToast(`Save failed:${normalizeErrorMessage(err)}`, "error");
       return false;
     }
   }
@@ -125,10 +125,10 @@ export function createWebSecurityController(deps = {}) {
       if (source === "quick") {
         closeWebSecurityModal();
       }
-      showToast("Web 访问密码已清除");
+      showToast("Web Access password cleared");
       return true;
     } catch (err) {
-      showToast(`清除失败：${normalizeErrorMessage(err)}`, "error");
+      showToast(`Clear failed:${normalizeErrorMessage(err)}`, "error");
       return false;
     }
   }

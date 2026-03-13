@@ -220,9 +220,9 @@ function normalizeUsageAggregateSummary(res) {
   };
 }
 
-// 刷新账号列表
+// Refresh account list
 export async function refreshAccounts() {
-  const res = ensureRpcSuccess(await api.serviceAccountList(), "读取账号列表失败");
+  const res = ensureRpcSuccess(await api.serviceAccountList(), "Failed to read account list");
   state.accountList = Array.isArray(res.items) ? res.items : [];
   try {
     const manual = await api.serviceGatewayManualAccountGet();
@@ -232,7 +232,7 @@ export async function refreshAccounts() {
   }
 }
 
-// 刷新账号页分页数据
+// Refresh account page pagination data
 export async function refreshAccountsPage(options = {}) {
   const latestOnly = options.latestOnly !== false;
   const seq = ++accountPageRefreshSeq;
@@ -244,7 +244,7 @@ export async function refreshAccountsPage(options = {}) {
       filter: state.accountFilter,
       groupFilter: state.accountGroupFilter,
     }),
-    "读取账号分页失败",
+    "Failed to read account pagination",
   );
   if (latestOnly && seq !== accountPageRefreshSeq) {
     return false;
@@ -259,9 +259,9 @@ export async function refreshAccountsPage(options = {}) {
     && Number.isFinite(nextPage)
     && Number.isFinite(nextPageSize);
 
-  // 中文注释：兼容旧版 service。
-  // 旧版 account/list 只有 items，没有 total/page/pageSize；
-  // 如果这里硬切到远端分页模式，账号页会被误判成“0 条数据”。
+  // Chinese Note: Compatible with older versions service.
+  // Old version account/list only items,No total/page/pageSize;
+  // If you forcefully switch to remote paging mode here, the account page will be misjudged as“0 piece of data”.
   if (!hasRemotePagination) {
     state.accountPageItems = [];
     state.accountPageTotal = 0;
@@ -280,13 +280,13 @@ export async function refreshAccountsPage(options = {}) {
   return true;
 }
 
-// 刷新用量列表
+// Refresh usage list
 export async function refreshUsageList(options = {}) {
   const refreshRemote = options && options.refreshRemote === true;
   if (refreshRemote) {
-    await ensureRpcSuccess(await api.serviceUsageRefresh(), "刷新用量失败");
+    await ensureRpcSuccess(await api.serviceUsageRefresh(), "Failed to refresh usage");
   }
-  const res = ensureRpcSuccess(await api.serviceUsageList(), "读取用量列表失败");
+  const res = ensureRpcSuccess(await api.serviceUsageList(), "Failed to read usage list");
   state.usageList = Array.isArray(res.items) ? res.items : [];
 }
 
@@ -294,7 +294,7 @@ export async function refreshUsageAggregateSummary() {
   try {
     const res = ensureRpcSuccess(
       await api.serviceUsageAggregate(),
-      "读取账号池总剩余失败",
+      "Failed to read the total balance of the account pool",
     );
     state.usageAggregateSummary = normalizeUsageAggregateSummary(res);
   } catch (err) {
@@ -305,23 +305,23 @@ export async function refreshUsageAggregateSummary() {
   }
 }
 
-// 刷新 API Key 列表
+// refresh API Key list
 export async function refreshApiKeys() {
-  const res = ensureRpcSuccess(await api.serviceApiKeyList(), "读取平台密钥列表失败");
+  const res = ensureRpcSuccess(await api.serviceApiKeyList(), "Failed to read platform key list");
   state.apiKeyList = Array.isArray(res.items) ? res.items : [];
 }
 
-// 刷新模型下拉选项（来自平台上游 /v1/models）
+// Refresh model dropdown option (from platform upstream /v1/models)
 export async function refreshApiModels(options = {}) {
   const refreshRemote = options && options.refreshRemote === true;
   const res = ensureRpcSuccess(
     await api.serviceApiKeyModels({ refreshRemote }),
-    "读取模型列表失败",
+    "Failed to read model list",
   );
   state.apiModelOptions = Array.isArray(res.items) ? res.items : [];
 }
 
-// 刷新请求日志（按关键字过滤）
+// Refresh request log (filtered by keyword)
 export async function refreshRequestLogs(query, options = {}) {
   const latestOnly = options.latestOnly !== false;
   const normalizedQuery = query || null;
@@ -340,7 +340,7 @@ export async function refreshRequestLogs(query, options = {}) {
       controller,
       promise: (async () => ensureRpcSuccess(
         await api.serviceRequestLogList(normalizedQuery, 300, { signal: controller.signal }),
-        "读取请求日志失败",
+        "Failed to read request log",
       ))(),
     };
   }
@@ -367,14 +367,14 @@ export async function refreshRequestLogs(query, options = {}) {
 }
 
 export async function clearRequestLogs() {
-  return ensureRpcSuccess(await api.serviceRequestLogClear(), "清空请求日志失败");
+  return ensureRpcSuccess(await api.serviceRequestLogClear(), "Failed to clear request log");
 }
 
 export async function refreshRequestLogTodaySummary() {
   try {
     const res = ensureRpcSuccess(
       await api.serviceRequestLogTodaySummary(),
-      "读取今日请求汇总失败",
+      "Failed to read today's request summary",
     );
     state.requestLogTodaySummary = normalizeRequestLogTodaySummary(res);
   } catch (err) {
@@ -390,7 +390,7 @@ export async function hydrateFromStartupSnapshot(options = {}) {
     await api.serviceStartupSnapshot({
       requestLogLimit: options.requestLogLimit,
     }),
-    "读取启动快照失败",
+    "Failed to read startup snapshot",
   );
 
   state.accountList = Array.isArray(res.accounts) ? res.accounts : [];

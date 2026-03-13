@@ -74,6 +74,6 @@ test("switchPage short-circuits same page and only activates on real page change
   assert.equal(state.currentPage, "accounts");
   assert.equal(closeThemePanelCount, 2);
   assert.deepEqual(activatedPages, ["accounts"]);
-  assert.equal(dom.pageTitle.textContent, "账号管理");
+  assert.equal(dom.pageTitle.textContent, "Accounts");
   assert.ok(countToggleCalls(toggleNodes) > 0);
 });

@@ -30,7 +30,7 @@ function buildModelOptionTemplate() {
   const fragment = document.createDocumentFragment();
   const followOption = document.createElement("option");
   followOption.value = "";
-  followOption.textContent = "跟随请求模型";
+  followOption.textContent = "follow request model";
   fragment.appendChild(followOption);
   (state.apiModelOptions || []).forEach((model) => {
     const option = document.createElement("option");
@@ -122,19 +122,19 @@ function createActionsCell(isDisabled) {
   btnCopy.className = "ghost";
   btnCopy.type = "button";
   btnCopy.setAttribute("data-action", APIKEY_ACTION_COPY);
-  btnCopy.textContent = "复制密钥";
+  btnCopy.textContent = "copy key";
 
   const btnDisable = document.createElement("button");
   btnDisable.className = "secondary";
   btnDisable.type = "button";
   btnDisable.setAttribute("data-action", APIKEY_ACTION_TOGGLE);
-  btnDisable.textContent = isDisabled ? "启用" : "禁用";
+  btnDisable.textContent = isDisabled ? "enable" : "Disable";
 
   const btnDelete = document.createElement("button");
   btnDelete.className = "danger";
   btnDelete.type = "button";
   btnDelete.setAttribute("data-action", APIKEY_ACTION_DELETE);
-  btnDelete.textContent = "删除";
+  btnDelete.textContent = "delete";
   actionsWrap.appendChild(btnCopy);
   actionsWrap.appendChild(btnDisable);
   actionsWrap.appendChild(btnDelete);
@@ -233,12 +233,12 @@ function renderEmptyRow() {
   const emptyRow = document.createElement("tr");
   const emptyCell = document.createElement("td");
   emptyCell.colSpan = 6;
-  emptyCell.textContent = "暂无平台密钥";
+  emptyCell.textContent = "No platform key yet";
   emptyRow.appendChild(emptyCell);
   dom.apiKeyRows.appendChild(emptyRow);
 }
 
-// 渲染 API Key 列表
+// rendering API Key list
 export function renderApiKeys({ onToggleStatus, onDelete, onUpdateModel, onCopy }) {
   ensureApiKeyRowsEventsBound();
   apiKeyRowHandlers = { onToggleStatus, onDelete, onUpdateModel, onCopy };

@@ -45,35 +45,35 @@ export async function appSettingsSet(patch = {}) {
 
 export async function updateCheck() {
   if (!isTauriRuntime()) {
-    throw new Error("浏览器模式不支持桌面端更新");
+    throw new Error("Browser mode does not support desktop updates");
   }
   return invokeFirst(["app_update_check", "update_check", "check_update"], {});
 }
 
 export async function updateDownload(payload = {}) {
   if (!isTauriRuntime()) {
-    throw new Error("浏览器模式不支持桌面端更新");
+    throw new Error("Browser mode does not support desktop updates");
   }
   return invokeFirst(["app_update_prepare", "update_download", "download_update"], payload);
 }
 
 export async function updateInstall(payload = {}) {
   if (!isTauriRuntime()) {
-    throw new Error("浏览器模式不支持桌面端更新");
+    throw new Error("Browser mode does not support desktop updates");
   }
   return invokeFirst(["app_update_launch_installer", "update_install", "install_update"], payload);
 }
 
 export async function updateRestart(payload = {}) {
   if (!isTauriRuntime()) {
-    throw new Error("浏览器模式不支持桌面端更新");
+    throw new Error("Browser mode does not support desktop updates");
   }
   return invokeFirst(["app_update_apply_portable", "update_restart", "restart_update"], payload);
 }
 
 export async function updateStatus() {
   if (!isTauriRuntime()) {
-    throw new Error("浏览器模式不支持桌面端更新");
+    throw new Error("Browser mode does not support desktop updates");
   }
   return invokeFirst(["app_update_status", "update_status"], {});
 }

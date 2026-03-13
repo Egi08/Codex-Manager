@@ -31,10 +31,10 @@ export function createStartupMaskController({ dom, state }) {
     );
     const addr = state.serviceAddr || "localhost:48760";
     const reason = state.serviceLastError
-      ? `；最近错误：${state.serviceLastError}`
+      ? `;Latest errors:${state.serviceLastError}`
       : "";
     dom.startupMaskDetail.hidden = false;
-    dom.startupMaskDetail.textContent = `启动耗时 ${elapsedSec}秒，正在连接 ${addr}${reason}`;
+    dom.startupMaskDetail.textContent = `Time taken to start ${elapsedSec}seconds, connecting ${addr}${reason}`;
   }
 
   function startStartupMaskWatchers() {

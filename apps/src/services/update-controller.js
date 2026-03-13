@@ -172,7 +172,7 @@ export function createUpdateController(deps = {}) {
 
   function setUpdateStatusText(message) {
     if (!dom.updateStatusText) return;
-    dom.updateStatusText.textContent = message || "尚未检查更新";
+    dom.updateStatusText.textContent = message || "Haven't checked for updates yet";
   }
 
   function setCurrentVersionText(version) {
@@ -188,20 +188,20 @@ export function createUpdateController(deps = {}) {
     if (pendingUpdateCandidate && pendingUpdateCandidate.version && pendingUpdateCandidate.canPrepare) {
       const version = String(pendingUpdateCandidate.version).trim();
       const display = version.startsWith("v") ? version : `v${version}`;
-      dom.checkUpdate.textContent = `更新到 ${display}`;
+      dom.checkUpdate.textContent = `updated to ${display}`;
       return;
     }
-    dom.checkUpdate.textContent = "检查更新";
+    dom.checkUpdate.textContent = "Check for updates";
   }
 
   async function promptUpdateReady(info) {
     const versionLabel = buildVersionLabel(info.version);
     if (info.isPortable) {
       const shouldRestart = await showConfirmDialog({
-        title: "更新已下载",
-        message: `新版本${versionLabel}已下载完成，重启应用即可更新。是否现在重启？`,
-        confirmText: "立即重启",
-        cancelText: "稍后",
+        title: "Update downloaded",
+        message: `new version${versionLabel}The download is complete, restart the application to update. Reboot now?`,
+        confirmText: "Restart now",
+        cancelText: "later",
       });
       if (!shouldRestart) {
         return;
@@ -210,16 +210,16 @@ export function createUpdateController(deps = {}) {
         await updateRestart();
       } catch (err) {
         console.error("[update] restart failed", err);
-        showToast(`重启更新失败：${normalizeErrorMessage(err)}`, "error");
+        showToast(`Restart update failed:${normalizeErrorMessage(err)}`, "error");
       }
       return;
     }
 
     const shouldInstall = await showConfirmDialog({
-      title: "更新已下载",
-      message: `新版本${versionLabel}已下载完成，是否立即安装更新？`,
-      confirmText: "立即安装",
-      cancelText: "稍后",
+      title: "Update downloaded",
+      message: `new version${versionLabel}The download is complete. Do you want to install the update now?`,
+      confirmText: "Install now",
+      cancelText: "later",
     });
     if (!shouldInstall) {
       return;
@@ -228,14 +228,14 @@ export function createUpdateController(deps = {}) {
       await updateInstall();
     } catch (err) {
       console.error("[update] install failed", err);
-      showToast(`安装更新失败：${normalizeErrorMessage(err)}`, "error");
+      showToast(`Installation of updates failed:${normalizeErrorMessage(err)}`, "error");
     }
   }
 
   async function runUpdateCheckFlow({ silentIfLatest = false } = {}) {
     if (!isTauriRuntime()) {
       if (!silentIfLatest) {
-        showToast("仅桌面端支持检查更新");
+        showToast("Checking for updates is only supported on desktop");
       }
       return false;
     }
@@ -249,9 +249,9 @@ export function createUpdateController(deps = {}) {
         if (!checkInfo.available) {
           pendingUpdateCandidate = null;
           setCheckUpdateButtonLabel();
-          setUpdateStatusText("当前已是最新版本");
+          setUpdateStatusText("Currently the latest version");
           if (!silentIfLatest) {
-            showToast("当前已是最新版本");
+            showToast("Currently the latest version");
           }
           return false;
         }
@@ -260,7 +260,7 @@ export function createUpdateController(deps = {}) {
           pendingUpdateCandidate = null;
           setCheckUpdateButtonLabel();
           const message = checkInfo.reason
-            || `发现新版本${buildVersionLabel(checkInfo.version)}，当前仅可查看版本`;
+            || `new version found${buildVersionLabel(checkInfo.version)}, currently only the version can be viewed`;
           setUpdateStatusText(message);
           if (!silentIfLatest) {
             showToast(message);
@@ -275,7 +275,7 @@ export function createUpdateController(deps = {}) {
         };
         setCheckUpdateButtonLabel();
 
-        const tip = `发现新版本${buildVersionLabel(checkInfo.version)}，再次点击可更新`;
+        const tip = `new version found${buildVersionLabel(checkInfo.version)}, click again to update`;
         setUpdateStatusText(tip);
         if (!silentIfLatest) {
           showToast(tip);
@@ -285,8 +285,8 @@ export function createUpdateController(deps = {}) {
         console.error("[update] check/download failed", err);
         pendingUpdateCandidate = null;
         setCheckUpdateButtonLabel();
-        setUpdateStatusText(`检查失败：${normalizeErrorMessage(err)}`);
-        showToast(`检查更新失败：${normalizeErrorMessage(err)}`, "error");
+        setUpdateStatusText(`Check failed:${normalizeErrorMessage(err)}`);
+        showToast(`Checking for updates failed:${normalizeErrorMessage(err)}`, "error");
         return false;
       }
     })();
@@ -300,27 +300,27 @@ export function createUpdateController(deps = {}) {
 
   async function runUpdateApplyFlow() {
     if (!pendingUpdateCandidate || !pendingUpdateCandidate.canPrepare) {
-      showToast("当前更新只支持版本检查，请稍后重试");
+      showToast("The current update only supports version checking, please try again later.");
       return false;
     }
     const checkVersionLabel = buildVersionLabel(pendingUpdateCandidate.version);
     try {
-      showToast(`正在下载新版本${checkVersionLabel}...`);
+      showToast(`Downloading new version${checkVersionLabel}...`);
       const downloadResult = await updateDownload();
       const downloadInfo = normalizeUpdateInfo(downloadResult);
       const finalInfo = {
         version: downloadInfo.version || pendingUpdateCandidate.version,
         isPortable: downloadInfo.hasPortableHint ? downloadInfo.isPortable : pendingUpdateCandidate.isPortable,
       };
-      setUpdateStatusText(`新版本 ${finalInfo.version || ""} 已下载，等待安装`);
+      setUpdateStatusText(`new version ${finalInfo.version || ""} Downloaded, waiting for installation`);
       await promptUpdateReady(finalInfo);
       pendingUpdateCandidate = null;
       setCheckUpdateButtonLabel();
       return true;
     } catch (err) {
       console.error("[update] apply failed", err);
-      setUpdateStatusText(`更新失败：${normalizeErrorMessage(err)}`);
-      showToast(`更新失败：${normalizeErrorMessage(err)}`, "error");
+      setUpdateStatusText(`Update failed:${normalizeErrorMessage(err)}`);
+      showToast(`Update failed:${normalizeErrorMessage(err)}`, "error");
       return false;
     }
   }
@@ -329,7 +329,7 @@ export function createUpdateController(deps = {}) {
     const hasPreparedCheck = Boolean(
       pendingUpdateCandidate && pendingUpdateCandidate.version && pendingUpdateCandidate.canPrepare
     );
-    const busyText = hasPreparedCheck ? "更新中..." : "检查中...";
+    const busyText = hasPreparedCheck ? "Updating..." : "Under inspection...";
     await withButtonBusy(dom.checkUpdate, busyText, async () => {
       await nextPaintTick();
       if (hasPreparedCheck) {
@@ -353,18 +353,18 @@ export function createUpdateController(deps = {}) {
   async function bootstrapUpdateStatus() {
     if (!isTauriRuntime()) {
       setCurrentVersionText("--");
-      setUpdateStatusText("仅桌面端支持更新");
+      setUpdateStatusText("Only desktop version supports updates");
       return;
     }
     try {
       const status = await updateStatus();
       const current = status && status.currentVersion ? String(status.currentVersion) : "";
       setCurrentVersionText(current);
-      setUpdateStatusText("尚未检查更新");
+      setUpdateStatusText("Haven't checked for updates yet");
       setCheckUpdateButtonLabel();
     } catch {
       setCurrentVersionText("--");
-      setUpdateStatusText("尚未检查更新");
+      setUpdateStatusText("Haven't checked for updates yet");
       setCheckUpdateButtonLabel();
     }
   }

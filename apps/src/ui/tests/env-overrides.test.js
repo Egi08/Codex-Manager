@@ -31,7 +31,7 @@ test("normalizeEnvOverrideCatalog keeps label and defaultValue", () => {
     normalizeEnvOverrideCatalog([
       {
         key: "CODEXMANAGER_UPSTREAM_TOTAL_TIMEOUT_MS",
-        label: "上游总超时",
+        label: "Total upstream timeout",
         scope: "service",
         applyMode: "runtime",
         defaultValue: 120000,
@@ -46,7 +46,7 @@ test("normalizeEnvOverrideCatalog keeps label and defaultValue", () => {
     [
       {
         key: "CODEXMANAGER_UPSTREAM_TOTAL_TIMEOUT_MS",
-        label: "上游总超时",
+        label: "Total upstream timeout",
         scope: "service",
         applyMode: "runtime",
         defaultValue: "120000",
@@ -66,14 +66,14 @@ test("filterEnvOverrideCatalog supports label and key search", () => {
   const catalog = normalizeEnvOverrideCatalog([
     {
       key: "CODEXMANAGER_UPSTREAM_TOTAL_TIMEOUT_MS",
-      label: "上游总超时",
+      label: "Total upstream timeout",
       scope: "service",
       applyMode: "runtime",
       defaultValue: "120000",
     },
     {
       key: "CODEXMANAGER_PROMPT_CACHE_TTL_SECS",
-      label: "提示缓存 TTL",
+      label: "Prompt cache TTL",
       scope: "service",
       applyMode: "runtime",
       defaultValue: "3600",
@@ -81,7 +81,7 @@ test("filterEnvOverrideCatalog supports label and key search", () => {
   ]);
 
   assert.deepEqual(
-    filterEnvOverrideCatalog(catalog, "缓存").map((item) => item.key),
+    filterEnvOverrideCatalog(catalog, "cache").map((item) => item.key),
     ["CODEXMANAGER_PROMPT_CACHE_TTL_SECS"],
   );
   assert.deepEqual(
@@ -93,17 +93,17 @@ test("filterEnvOverrideCatalog supports label and key search", () => {
 test("display helpers format empty values predictably", () => {
   const item = {
     key: "CODEXMANAGER_UPSTREAM_TOTAL_TIMEOUT_MS",
-    label: "上游总超时",
+    label: "Total upstream timeout",
   };
-  assert.equal(buildEnvOverrideOptionLabel(item), "上游总超时");
-  assert.match(buildEnvOverrideDescription(item), /最长时间|超时/);
+  assert.equal(buildEnvOverrideOptionLabel(item), "Total upstream timeout");
+  assert.match(buildEnvOverrideDescription(item), /maximum time|timeout/i);
   assert.match(
     buildEnvOverrideDescription({
       key: "CODEXMANAGER_PROMPT_CACHE_CAPACITY",
-      label: "Prompt 缓存容量",
+      label: "Prompt cache capacity",
     }),
-    /容量上限/,
+    /capacity/i,
   );
-  assert.equal(formatEnvOverrideDisplayValue(""), "空");
+  assert.equal(formatEnvOverrideDisplayValue(""), "null");
   assert.equal(formatEnvOverrideDisplayValue("  600 "), "600");
 });

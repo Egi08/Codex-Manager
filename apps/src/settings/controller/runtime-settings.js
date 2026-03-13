@@ -32,12 +32,12 @@ export function createRuntimeSettingsController(deps = {}) {
   function buildServiceListenModeHint(mode, requiresRestart = true) {
     const normalized = normalizeServiceListenMode(mode);
     const suffix = normalized === SERVICE_LISTEN_MODE_ALL_INTERFACES
-      ? "局域网访问请使用本机实际 IP。"
-      : "外部设备将无法直接访问。";
+      ? "For LAN access, please use the actual machine IP."
+      : "External devices will not have direct access.";
     if (requiresRestart) {
-      return `已保存为${serviceListenModeLabel(normalized)}，重启服务后生效；${suffix}`;
+      return `saved as${serviceListenModeLabel(normalized)}, it will take effect after restarting the service;${suffix}`;
     }
-    return `当前为${serviceListenModeLabel(normalized)}；${suffix}`;
+    return `Currently${serviceListenModeLabel(normalized)};${suffix}`;
   }
 
   function setServiceListenModeSelect(mode) {
@@ -52,7 +52,7 @@ export function createRuntimeSettingsController(deps = {}) {
       return;
     }
     dom.serviceListenModeHint.textContent = String(message || "").trim()
-      || "保存后重启服务生效；局域网访问请使用本机实际 IP。";
+      || "After saving, restart the service to take effect; please use the actual local area network access IP.";
   }
 
   function readServiceListenModeSetting() {
@@ -81,7 +81,7 @@ export function createRuntimeSettingsController(deps = {}) {
       setServiceListenModeSelect(resolved.mode);
       setServiceListenModeHint(buildServiceListenModeHint(resolved.mode, resolved.requiresRestart));
       if (!silent) {
-        showToast(`监听模式已保存为${serviceListenModeLabel(resolved.mode)}，重启服务后生效`);
+        showToast(`Listen mode has been saved as${serviceListenModeLabel(resolved.mode)}, it will take effect after restarting the service.`);
       }
       return true;
     })();
@@ -90,8 +90,8 @@ export function createRuntimeSettingsController(deps = {}) {
       return await serviceListenModeSyncInFlight;
     } catch (err) {
       if (!silent) {
-        showToast(`保存失败：${normalizeErrorMessage(err)}`, "error");
-        setServiceListenModeHint(`保存失败：${normalizeErrorMessage(err)}`);
+        showToast(`Save failed:${normalizeErrorMessage(err)}`, "error");
+        setServiceListenModeHint(`Save failed:${normalizeErrorMessage(err)}`);
       }
       return false;
     } finally {
@@ -107,12 +107,12 @@ export function createRuntimeSettingsController(deps = {}) {
     if (!dom.routeStrategyHint) {
       return;
     }
-    let hintText = "按账号顺序优先请求，优先使用可用账号（不可用账号不会参与选路）。";
+    let hintText = "Requests are prioritized in order of accounts, and available accounts are used first (unavailable accounts will not participate in route selection).";
     if (normalizeRouteStrategy(strategy) === ROUTE_STRATEGY_BALANCED) {
-      hintText = "按密钥 + 模型在所有可用账号间严格均衡轮询；不可用账号不会参与选路。";
+      hintText = "by key + The model strictly balances polling among all available accounts; unavailable accounts will not participate in route selection.";
     }
     dom.routeStrategyHint.title = hintText;
-    dom.routeStrategyHint.setAttribute("aria-label", `网关选路策略说明：${hintText}`);
+    dom.routeStrategyHint.setAttribute("aria-label", `Gateway routing strategy description:${hintText}`);
   }
 
   function readRouteStrategySetting() {
@@ -216,7 +216,7 @@ export function createRuntimeSettingsController(deps = {}) {
       : "";
     const keepalive = Number(keepaliveRaw);
     if (!Number.isFinite(keepalive) || keepalive <= 0 || Math.floor(keepalive) !== keepalive) {
-      return { ok: false, error: "SSE 保活间隔需填写正整数" };
+      return { ok: false, error: "SSE The keep-alive interval must be filled in as a positive integer" };
     }
 
     const timeoutRaw = dom.gatewayTransportUpstreamStreamTimeoutMs
@@ -224,7 +224,7 @@ export function createRuntimeSettingsController(deps = {}) {
       : "";
     const timeout = Number(timeoutRaw);
     if (!Number.isFinite(timeout) || timeout < 0 || Math.floor(timeout) !== timeout) {
-      return { ok: false, error: "上游流式超时需填写非负整数" };
+      return { ok: false, error: "The upstream streaming timeout requires a non-negative integer" };
     }
 
     return {
@@ -298,21 +298,21 @@ export function createRuntimeSettingsController(deps = {}) {
 
   function readBackgroundTasksForm() {
     const integerFields = [
-      ["usagePollIntervalSecs", dom.backgroundUsagePollIntervalSecs, "用量轮询间隔"],
-      ["gatewayKeepaliveIntervalSecs", dom.backgroundGatewayKeepaliveIntervalSecs, "网关保活间隔"],
-      ["tokenRefreshPollIntervalSecs", dom.backgroundTokenRefreshPollIntervalSecs, "令牌刷新间隔"],
-      ["usageRefreshWorkers", dom.backgroundUsageRefreshWorkers, "用量刷新线程数"],
-      ["httpWorkerFactor", dom.backgroundHttpWorkerFactor, "普通请求线程因子"],
-      ["httpWorkerMin", dom.backgroundHttpWorkerMin, "普通请求最小线程数"],
-      ["httpStreamWorkerFactor", dom.backgroundHttpStreamWorkerFactor, "流式请求线程因子"],
-      ["httpStreamWorkerMin", dom.backgroundHttpStreamWorkerMin, "流式请求最小线程数"],
+      ["usagePollIntervalSecs", dom.backgroundUsagePollIntervalSecs, "Usage polling interval"],
+      ["gatewayKeepaliveIntervalSecs", dom.backgroundGatewayKeepaliveIntervalSecs, "Gateway keepalive interval"],
+      ["tokenRefreshPollIntervalSecs", dom.backgroundTokenRefreshPollIntervalSecs, "Token refresh interval"],
+      ["usageRefreshWorkers", dom.backgroundUsageRefreshWorkers, "Number of usage refresh threads"],
+      ["httpWorkerFactor", dom.backgroundHttpWorkerFactor, "Normal request thread factor"],
+      ["httpWorkerMin", dom.backgroundHttpWorkerMin, "Minimum number of threads for normal requests"],
+      ["httpStreamWorkerFactor", dom.backgroundHttpStreamWorkerFactor, "Streaming request thread factor"],
+      ["httpStreamWorkerMin", dom.backgroundHttpStreamWorkerMin, "Minimum number of threads for streaming requests"],
     ];
     const numbers = {};
     for (const [key, input, label] of integerFields) {
       const raw = input ? String(input.value || "").trim() : "";
       const parsed = Number(raw);
       if (!Number.isFinite(parsed) || parsed <= 0 || Math.floor(parsed) !== parsed) {
-        return { ok: false, error: `${label} 需填写正整数` };
+        return { ok: false, error: `${label} Positive integer required` };
       }
       numbers[key] = parsed;
     }
@@ -348,11 +348,11 @@ export function createRuntimeSettingsController(deps = {}) {
     }
     const keys = Array.isArray(requiresRestartKeys) ? requiresRestartKeys : [];
     if (keys.length === 0) {
-      dom.backgroundTasksHint.textContent = "保存后立即生效。";
+      dom.backgroundTasksHint.textContent = "It takes effect immediately after saving.";
       return;
     }
     const labels = keys.map((key) => BACKGROUND_TASKS_RESTART_KEY_LABELS[key] || key);
-    dom.backgroundTasksHint.textContent = `已保存。以下参数需重启服务生效：${labels.join("、")}。`;
+    dom.backgroundTasksHint.textContent = `Saved. The following parameters need to be restarted to take effect:${labels.join(",")}.`;
   }
 
   function initBackgroundTasksSetting() {
@@ -370,7 +370,7 @@ export function createRuntimeSettingsController(deps = {}) {
       normalized = normalizeAddr(dom.serviceAddrInput.value || "");
     } catch (err) {
       if (!silent) {
-        showToast(`服务地址格式不正确：${normalizeErrorMessage(err)}`, "error");
+        showToast(`The service address format is incorrect:${normalizeErrorMessage(err)}`, "error");
       }
       return false;
     }
@@ -384,7 +384,7 @@ export function createRuntimeSettingsController(deps = {}) {
       return true;
     } catch (err) {
       if (!silent) {
-        showToast(`保存服务地址失败：${normalizeErrorMessage(err)}`, "error");
+        showToast(`Failed to save service address:${normalizeErrorMessage(err)}`, "error");
       }
       return false;
     }

@@ -129,11 +129,11 @@ export function renderAccountPagination(pageContext) {
   dom.accountPagination.hidden = false;
   dom.accountPageSize.value = String(pageSize);
   if (total <= 0) {
-    dom.accountPaginationSummary.textContent = "共 0 个账号";
+    dom.accountPaginationSummary.textContent = "Total 0 accounts";
   } else {
-    dom.accountPaginationSummary.textContent = `共 ${total} 个账号，当前显示 ${startIndex + 1}-${endIndex}`;
+    dom.accountPaginationSummary.textContent = `Total ${total} accounts, currently displayed ${startIndex + 1}-${endIndex}`;
   }
-  dom.accountPageInfo.textContent = `第 ${page} / ${totalPages} 页`;
+  dom.accountPageInfo.textContent = `No. ${page} / ${totalPages} Page`;
   dom.accountPagePrev.disabled = total <= 0 || page <= 1;
   dom.accountPageNext.disabled = total <= 0 || page >= totalPages;
 }

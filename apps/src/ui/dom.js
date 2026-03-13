@@ -1,4 +1,4 @@
-// DOM 元素集中管理，避免散落查询
+// DOM Centralized management of elements to avoid scattered queries
 const doc = typeof document === "undefined" ? null : document;
 const byId = (id) => (doc ? doc.getElementById(id) : null);
 

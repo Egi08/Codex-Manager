@@ -68,7 +68,7 @@ export function createAccountsPageCoordinator({
     } catch (err) {
       console.error("[accounts] page refresh failed", err);
       if (!silent) {
-        showToast(`账号分页刷新失败：${normalizeErrorMessage(err)}`, "error");
+        showToast(`Account page refresh failed:${normalizeErrorMessage(err)}`, "error");
       }
       return false;
     }

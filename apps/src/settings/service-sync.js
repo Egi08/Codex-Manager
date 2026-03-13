@@ -112,7 +112,7 @@ export function createSettingsServiceSync(deps = {}) {
       updateServiceToggle();
       if (!connected) {
         if (!silent) {
-          showToast("服务未连接，稍后会自动应用选路策略", "error");
+          showToast("The service is not connected. The routing policy will be automatically applied later.", "error");
         }
         return false;
       }
@@ -122,7 +122,7 @@ export function createSettingsServiceSync(deps = {}) {
       setRouteStrategySelect(applied);
       routeStrategySyncedProbeId = state.serviceProbeId;
       if (!silent) {
-        showToast(`已切换为${routeStrategyLabel(applied)}`);
+        showToast(`Switched to${routeStrategyLabel(applied)}`);
       }
       return true;
     })();
@@ -131,7 +131,7 @@ export function createSettingsServiceSync(deps = {}) {
       return await routeStrategySyncInFlight;
     } catch (err) {
       if (!silent) {
-        showToast(`切换失败：${normalizeErrorMessage(err)}`, "error");
+        showToast(`Switch failed:${normalizeErrorMessage(err)}`, "error");
       }
       return false;
     } finally {
@@ -159,7 +159,7 @@ export function createSettingsServiceSync(deps = {}) {
       updateServiceToggle();
       if (!connected) {
         if (!silent) {
-          showToast("服务未连接，稍后会自动应用头策略开关", "error");
+          showToast("The service is not connected, the header policy switch will be automatically applied later", "error");
         }
         return false;
       }
@@ -169,7 +169,7 @@ export function createSettingsServiceSync(deps = {}) {
       setCpaNoCookieHeaderModeToggle(applied);
       cpaNoCookieHeaderModeSyncedProbeId = state.serviceProbeId;
       if (!silent) {
-        showToast(applied ? "已启用请求头收敛策略" : "已关闭请求头收敛策略");
+        showToast(applied ? "Request header convergence policy enabled" : "Request header convergence policy turned off");
       }
       return true;
     })();
@@ -178,7 +178,7 @@ export function createSettingsServiceSync(deps = {}) {
       return await cpaNoCookieHeaderModeSyncInFlight;
     } catch (err) {
       if (!silent) {
-        showToast(`切换失败：${normalizeErrorMessage(err)}`, "error");
+        showToast(`Switch failed:${normalizeErrorMessage(err)}`, "error");
       }
       return false;
     } finally {
@@ -201,7 +201,7 @@ export function createSettingsServiceSync(deps = {}) {
       updateServiceToggle();
       if (!connected) {
         if (!silent) {
-          showToast("服务未连接，稍后会自动应用上游代理", "error");
+          showToast("The service is not connected, the upstream proxy will be automatically applied later", "error");
         }
         return false;
       }
@@ -212,7 +212,7 @@ export function createSettingsServiceSync(deps = {}) {
       setUpstreamProxyHint(upstreamProxyHintText);
       upstreamProxySyncedProbeId = state.serviceProbeId;
       if (!silent) {
-        showToast(applied ? "上游代理已保存并生效" : "已清空上游代理，恢复直连");
+        showToast(applied ? "The upstream proxy has been saved and taken into effect" : "The upstream proxy has been cleared and direct connection restored");
       }
       return true;
     })();
@@ -221,8 +221,8 @@ export function createSettingsServiceSync(deps = {}) {
       return await upstreamProxySyncInFlight;
     } catch (err) {
       if (!silent) {
-        showToast(`保存失败：${normalizeErrorMessage(err)}`, "error");
-        setUpstreamProxyHint(`保存失败：${normalizeErrorMessage(err)}`);
+        showToast(`Save failed:${normalizeErrorMessage(err)}`, "error");
+        setUpstreamProxyHint(`Save failed:${normalizeErrorMessage(err)}`);
       }
       return false;
     } finally {
@@ -253,7 +253,7 @@ export function createSettingsServiceSync(deps = {}) {
       updateServiceToggle();
       if (!connected) {
         if (!silent) {
-          showToast("服务未连接，稍后会自动应用网关传输设置", "error");
+          showToast("Service not connected, gateway transport settings will be automatically applied later", "error");
         }
         return false;
       }
@@ -264,7 +264,7 @@ export function createSettingsServiceSync(deps = {}) {
       setGatewayTransportHint(gatewayTransportHintText);
       gatewayTransportSyncedProbeId = state.serviceProbeId;
       if (!silent) {
-        showToast("网关传输设置已保存");
+        showToast("Gateway transport settings saved");
       }
       return true;
     })();
@@ -273,8 +273,8 @@ export function createSettingsServiceSync(deps = {}) {
       return await gatewayTransportSyncInFlight;
     } catch (err) {
       if (!silent) {
-        setGatewayTransportHint(`保存失败：${normalizeErrorMessage(err)}`);
-        showToast(`保存失败：${normalizeErrorMessage(err)}`, "error");
+        setGatewayTransportHint(`Save failed:${normalizeErrorMessage(err)}`);
+        showToast(`Save failed:${normalizeErrorMessage(err)}`, "error");
       }
       return false;
     } finally {
@@ -354,7 +354,7 @@ export function createSettingsServiceSync(deps = {}) {
       updateServiceToggle();
       if (!connected) {
         if (!silent) {
-          showToast("服务未连接，稍后会自动应用后台任务配置", "error");
+          showToast("The service is not connected and the background task configuration will be automatically applied later.", "error");
         }
         return false;
       }
@@ -366,7 +366,7 @@ export function createSettingsServiceSync(deps = {}) {
       updateBackgroundTasksHint(restartKeys);
       backgroundTasksSyncedProbeId = state.serviceProbeId;
       if (!silent) {
-        showToast("后台任务配置已保存");
+        showToast("Background task configuration saved");
       }
       return true;
     })();
@@ -375,7 +375,7 @@ export function createSettingsServiceSync(deps = {}) {
       return await backgroundTasksSyncInFlight;
     } catch (err) {
       if (!silent) {
-        showToast(`保存失败：${normalizeErrorMessage(err)}`, "error");
+        showToast(`Save failed:${normalizeErrorMessage(err)}`, "error");
       }
       return false;
     } finally {

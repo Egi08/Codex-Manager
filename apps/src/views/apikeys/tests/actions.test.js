@@ -93,7 +93,7 @@ test("createApiKey closes modal after successful creation", async () => {
   };
 
   dom.submitApiKey = {};
-  dom.inputApiKeyName = { value: " 测试 Key " };
+  dom.inputApiKeyName = { value: " test Key " };
   dom.inputApiKeyModel = { value: "gpt-5.3-codex" };
   dom.inputApiKeyReasoning = { value: "high" };
   dom.inputApiKeyProtocol = { value: "openai_compat" };
@@ -140,7 +140,7 @@ test("createApiKey closes modal after successful creation", async () => {
     assert.equal(closed, 1);
     assert.equal(calls.refreshKeys, 1);
     assert.equal(calls.render, 1);
-    assert.equal(calls.toast.at(-1)?.message, "平台密钥创建成功");
+    assert.equal(calls.toast.at(-1)?.message, "Platform key created successfully");
   } finally {
     dom.submitApiKey = previousSubmit;
     dom.inputApiKeyName = previousName;

@@ -1,7 +1,7 @@
 import { dom } from "./dom.js";
 import { state } from "../state.js";
 
-// 设置顶部状态提示
+// Set top status prompt
 export function setStatus(message, ok) {
   if (!dom.statusEl) return;
   if (message) {
@@ -9,15 +9,15 @@ export function setStatus(message, ok) {
     return;
   }
   if (ok) {
-    dom.statusEl.textContent = "已连接";
+    dom.statusEl.textContent = "Connected";
   } else if (state.serviceAddr) {
-    dom.statusEl.textContent = "未连接";
+    dom.statusEl.textContent = "Disconnected";
   } else {
-    dom.statusEl.textContent = "未启动";
+    dom.statusEl.textContent = "Not started";
   }
 }
 
-// 设置服务提示信息
+// Set service prompt information
 export function setServiceHint(text, isError = false) {
   if (!dom.serviceHint) return;
   dom.serviceHint.textContent = text || "";

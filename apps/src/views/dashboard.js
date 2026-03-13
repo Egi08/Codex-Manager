@@ -78,7 +78,7 @@ function getUsageStats(accounts, usageMap) {
   return stats;
 }
 
-// 渲染仪表盘视图
+// Render a dashboard view
 export function renderDashboard() {
   const usageMap = getUsageMapFromState();
 
@@ -123,11 +123,11 @@ export function renderDashboard() {
     const primaryMeta = document.createElement("span");
     primaryMeta.className = "aggregate-meta-line";
     primaryMeta.textContent =
-      `已统计 5小时 ${aggregateStats.primaryKnownCount}/${aggregateStats.primaryBucketCount}`;
+      `Already counted 5 hours ${aggregateStats.primaryKnownCount}/${aggregateStats.primaryBucketCount}`;
     const secondaryMeta = document.createElement("span");
     secondaryMeta.className = "aggregate-meta-line";
     secondaryMeta.textContent =
-      `已统计 7天 ${aggregateStats.secondaryKnownCount}/${aggregateStats.secondaryBucketCount}`;
+      `Already counted 7 days ${aggregateStats.secondaryKnownCount}/${aggregateStats.secondaryBucketCount}`;
     dom.metricPoolRemainMeta.append(primaryMeta, secondaryMeta);
   }
 
@@ -154,7 +154,7 @@ function normalizeAggregateStats(summary, accounts, usageMap) {
 }
 
 function canParticipateInRouting(level) {
-  // 中文注释：warn/bad 都属于“当前不可用”，不应参与网关选路（顺序优先/均衡轮询）。
+  // Chinese note:warn/bad All belong to“Currently unavailable”, should not participate in gateway routing (order priority/balanced polling).
   return level !== "warn" && level !== "bad";
 }
 
@@ -193,7 +193,7 @@ function pickCurrentAccount(accounts, usageMap, requestLogs, manualPreferredAcco
     }
   }
 
-  // 中文注释：优先展示“参与网关选路”的账号，避免仪表盘显示不可用账号造成误解。
+  // Chinese annotation: priority display“Participate in gateway routing”account to avoid misunderstandings caused by unavailable accounts displayed on the dashboard.
   const firstParticipating = accountList.find((item) => {
     const status = calcAvailability(usageMap.get(item.id), item);
     return canParticipateInRouting(status.level);
@@ -202,7 +202,7 @@ function pickCurrentAccount(accounts, usageMap, requestLogs, manualPreferredAcco
     return firstParticipating;
   }
 
-  // 中文注释：全部不可用时回退到原逻辑，至少保证有内容展示。
+  // Chinese note: Fall back to the original logic when everything is unavailable, at least ensuring that the content is displayed.
   if (preferredId) {
     const preferred = accountList.find((item) => item.id === preferredId);
     if (preferred) return preferred;
@@ -220,7 +220,7 @@ function renderCurrentAccount(accounts, usageMap, requestLogs, manualPreferredAc
   if (!accounts.length) {
     const empty = document.createElement("div");
     empty.className = "hint";
-    empty.textContent = "暂无账号";
+    empty.textContent = "No account yet";
     dom.currentAccountCard.appendChild(empty);
     return;
   }
@@ -232,7 +232,7 @@ function renderCurrentAccount(accounts, usageMap, requestLogs, manualPreferredAc
   const header = document.createElement("div");
   header.className = "panel-header";
   const title = document.createElement("h3");
-  title.textContent = "当前账号";
+  title.textContent = "Current account";
   header.appendChild(title);
   const statusTag = document.createElement("span");
   statusTag.className = "status-tag";
@@ -256,7 +256,7 @@ function renderCurrentAccount(accounts, usageMap, requestLogs, manualPreferredAc
 
   const usageWrap = document.createElement("div");
   usageWrap.className = "mini-usage";
-  const primaryLabel = formatLimitLabel(usage?.windowMinutes, "5小时");
+  const primaryLabel = formatLimitLabel(usage?.windowMinutes, "5 hours");
   usageWrap.appendChild(
     buildProgressLine(primaryLabel, usage ? usage.usedPercent : null, usage?.resetsAt, false),
   );
@@ -265,7 +265,7 @@ function renderCurrentAccount(accounts, usageMap, requestLogs, manualPreferredAc
   if (hasSecondaryWindow) {
     usageWrap.appendChild(
       buildProgressLine(
-        "7天",
+        "7 days",
         usage ? usage.secondaryUsedPercent : null,
         usage?.secondaryResetsAt,
         true,
@@ -277,8 +277,8 @@ function renderCurrentAccount(accounts, usageMap, requestLogs, manualPreferredAc
   const updated = document.createElement("div");
   updated.className = "hint";
   updated.textContent = usage?.capturedAt
-    ? `最近刷新 ${formatTs(usage.capturedAt)}`
-    : "暂无刷新记录";
+    ? `Recently refreshed ${formatTs(usage.capturedAt)}`
+    : "No refresh record yet";
   dom.currentAccountCard.appendChild(updated);
 }
 

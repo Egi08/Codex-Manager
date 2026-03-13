@@ -33,7 +33,7 @@ export function createAppRuntime(deps) {
   function normalizeErrorMessage(err) {
     const raw = String(err && err.message ? err.message : err).trim();
     if (!raw) {
-      return "未知错误";
+      return "unknown error";
     }
     return raw.length > 120 ? `${raw.slice(0, 120)}...` : raw;
   }
@@ -68,12 +68,12 @@ export function createAppRuntime(deps) {
     const refreshRemoteUsage = options.refreshRemoteUsage === true;
     const refreshRemoteModels = options.refreshRemoteModels === true;
     return [
-      { name: "accounts", label: "账号列表", run: refreshAccounts },
-      { name: "usage", label: "账号用量", run: () => refreshUsageList({ refreshRemote: refreshRemoteUsage }) },
-      { name: "api-models", label: "模型列表", run: () => refreshApiModels({ refreshRemote: refreshRemoteModels }) },
-      { name: "api-keys", label: "平台密钥", run: refreshApiKeys },
-      { name: "request-logs", label: "请求日志", run: () => refreshRequestLogs(state.requestLogQuery) },
-      { name: "request-log-today-summary", label: "今日摘要", run: refreshRequestLogTodaySummary },
+      { name: "accounts", label: "Account list", run: refreshAccounts },
+      { name: "usage", label: "Account usage", run: () => refreshUsageList({ refreshRemote: refreshRemoteUsage }) },
+      { name: "api-models", label: "Model list", run: () => refreshApiModels({ refreshRemote: refreshRemoteModels }) },
+      { name: "api-keys", label: "Platform Keys", run: refreshApiKeys },
+      { name: "request-logs", label: "Request Logs", run: () => refreshRequestLogs(state.requestLogQuery) },
+      { name: "request-log-today-summary", label: "Today's summary", run: refreshRequestLogTodaySummary },
     ];
   }
 
@@ -188,15 +188,15 @@ export function createAppRuntime(deps) {
         const taskLabelMap = new Map(tasks.map((task) => [task.name, task.label || task.name]));
         const failedLabels = [...new Set(failedTasks.map((task) => taskLabelMap.get(task.name) || task.name))];
         const failedLabelText = failedLabels.length > 3
-          ? `${failedLabels.slice(0, 3).join("、")} 等${failedLabels.length}项`
+          ? `${failedLabels.slice(0, 3).join(",")} wait${failedLabels.length}item`
           : failedLabels.join("、");
         const firstFailedMessage = normalizeErrorMessage(failedTasks[0].reason);
         if (options.manual === true) {
-          const detail = firstFailedMessage ? `（示例错误：${firstFailedMessage}）` : "";
-          showToast(`部分数据刷新失败：${failedLabelText}，已展示可用数据${detail}`, "error");
+          const detail = firstFailedMessage ? `(Example error:${firstFailedMessage})` : "";
+          showToast(`Partial data refresh failed:${failedLabelText}, showing available data${detail}`, "error");
         } else {
           console.warn(
-            `[refreshAll] 部分失败：${failedLabelText}；首个错误：${firstFailedMessage || "未知"}`,
+            `[refreshAll] Partial failure:${failedLabelText};First error:${firstFailedMessage || "unknown"}`,
           );
         }
       }
@@ -264,7 +264,7 @@ export function createAppRuntime(deps) {
         total: 1,
         completed: 1,
         remaining: 0,
-        lastTaskLabel: "无可刷新账号",
+        lastTaskLabel: "No account refresh possible",
       }));
       return;
     }
@@ -281,7 +281,7 @@ export function createAppRuntime(deps) {
     let failed = 0;
     try {
       for (const account of accounts) {
-        const label = String(account.label || account.id || "").trim() || "未知账号";
+        const label = String(account.label || account.id || "").trim() || "Unknown account";
         try {
           await serviceUsageRefresh(account.id);
         } catch (err) {
@@ -302,11 +302,11 @@ export function createAppRuntime(deps) {
       await refreshUsageList({ refreshRemote: false });
       renderCurrentPageView("accounts");
       if (failed > 0) {
-        showToast(`用量刷新完成，失败 ${failed}/${total}`, "error");
+        showToast(`Usage refresh completed, failed ${failed}/${total}`, "error");
       }
     } catch (err) {
       console.error("[refreshUsageOnly] failed", err);
-      showToast("账号用量刷新失败，请稍后重试", "error");
+      showToast("Account usage refresh failed, please try again later.", "error");
     } finally {
       clearProgressLater();
     }

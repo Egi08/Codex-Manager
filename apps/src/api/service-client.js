@@ -7,14 +7,14 @@ import {
 
 export async function serviceStart(addr) {
   if (!isTauriRuntime()) {
-    throw new Error("浏览器模式不支持启动/停止服务，请手动启动 codexmanager-service");
+    throw new Error("Browser mode does not support startup/Stop the service, please start it manually codexmanager-service");
   }
   return invoke("service_start", { addr });
 }
 
 export async function serviceStop() {
   if (!isTauriRuntime()) {
-    throw new Error("浏览器模式不支持启动/停止服务，请手动停止 codexmanager-service");
+    throw new Error("Browser mode does not support startup/Stop the service, please stop it manually codexmanager-service");
   }
   return invoke("service_stop", {});
 }

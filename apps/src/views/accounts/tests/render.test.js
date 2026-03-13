@@ -364,7 +364,7 @@ function createAccountsLayout() {
   pageSize.className = "account-pagination-select";
   prev.type = "button";
   next.type = "button";
-  sizeText.textContent = "每页";
+  sizeText.textContent = "per page";
   pageSize.value = "20";
 
   panel.appendChild(tableWrap);
@@ -398,8 +398,8 @@ function createAccountsLayout() {
 function makeAccount(index) {
   return {
     id: `acc-${index}`,
-    label: `账号${index}`,
-    groupName: index % 2 === 0 ? "A组" : "",
+    label: `account${index}`,
+    groupName: index % 2 === 0 ? "AGroup" : "",
     sort: index,
   };
 }
@@ -470,9 +470,9 @@ test("renderAccounts paginates rows and page size changes reset to first page", 
   try {
     renderAccounts({});
     assert.equal(visibleDataRows(layout.rows).length, 20);
-    assert.match(getAccountCell(visibleDataRows(layout.rows)[0]).textContent, /账号1/);
-    assert.equal(layout.summary.textContent, "共 25 个账号，当前显示 1-20");
-    assert.equal(layout.info.textContent, "第 1 / 2 页");
+    assert.match(getAccountCell(visibleDataRows(layout.rows)[0]).textContent, /account1/);
+    assert.equal(layout.summary.textContent, "Total 25 accounts, currently displayed 1-20");
+    assert.equal(layout.info.textContent, "No. 1 / 2 Page");
     assert.equal(layout.prev.disabled, true);
     assert.equal(layout.next.disabled, false);
     assert.equal(layout.selectAll.checked, false);
@@ -481,17 +481,17 @@ test("renderAccounts paginates rows and page size changes reset to first page", 
     layout.next.dispatch("click", { target: layout.next });
     assert.equal(state.accountPage, 2);
     assert.equal(visibleDataRows(layout.rows).length, 5);
-    assert.match(getAccountCell(visibleDataRows(layout.rows)[0]).textContent, /账号21/);
-    assert.equal(layout.info.textContent, "第 2 / 2 页");
+    assert.match(getAccountCell(visibleDataRows(layout.rows)[0]).textContent, /account21/);
+    assert.equal(layout.info.textContent, "No. 2 / 2 Page");
 
     layout.pageSize.value = "10";
     layout.pageSize.dispatch("change", { target: layout.pageSize });
     assert.equal(state.accountPage, 1);
     assert.equal(state.accountPageSize, 10);
     assert.equal(visibleDataRows(layout.rows).length, 10);
-    assert.match(getAccountCell(visibleDataRows(layout.rows)[0]).textContent, /账号1/);
-    assert.equal(layout.summary.textContent, "共 25 个账号，当前显示 1-10");
-    assert.equal(layout.info.textContent, "第 1 / 3 页");
+    assert.match(getAccountCell(visibleDataRows(layout.rows)[0]).textContent, /account1/);
+    assert.equal(layout.summary.textContent, "Total 25 accounts, currently displayed 1-10");
+    assert.equal(layout.info.textContent, "No. 1 / 3 Page");
   } finally {
     globalThis.document = previousDocument;
     dom.accountsToolbar = previousDom.accountsToolbar;
@@ -583,9 +583,9 @@ test("renderAccounts uses remote page items and pagination actions trigger refre
       },
     });
     assert.equal(visibleDataRows(layout.rows).length, 5);
-    assert.match(getAccountCell(visibleDataRows(layout.rows)[0]).textContent, /账号6/);
-    assert.equal(layout.summary.textContent, "共 25 个账号，当前显示 6-10");
-    assert.equal(layout.info.textContent, "第 2 / 5 页");
+    assert.match(getAccountCell(visibleDataRows(layout.rows)[0]).textContent, /account6/);
+    assert.equal(layout.summary.textContent, "Total 25 accounts, currently displayed 6-10");
+    assert.equal(layout.info.textContent, "No. 2 / 5 Page");
 
     layout.next.dispatch("click", { target: layout.next });
     assert.equal(state.accountPage, 3);
@@ -694,7 +694,7 @@ test("renderAccounts syncs row checkbox, select-all and batch delete count", () 
     assert.equal(layout.selectAll.checked, false);
     assert.equal(layout.selectAll.indeterminate, true);
     assert.equal(layout.deleteSelectedAccountsBtn.disabled, false);
-    assert.equal(layout.deleteSelectedAccountsBtn.textContent, "删除选中账号（1）");
+    assert.equal(layout.deleteSelectedAccountsBtn.textContent, "Delete selected account (1)");
 
     layout.selectAll.checked = true;
     layout.selectAll.dispatch("change", { target: layout.selectAll });
@@ -702,7 +702,7 @@ test("renderAccounts syncs row checkbox, select-all and batch delete count", () 
     assert.equal(layout.selectAll.checked, true);
     assert.equal(layout.selectAll.indeterminate, false);
     assert.equal(secondCheckbox.checked, true);
-    assert.equal(layout.deleteSelectedAccountsBtn.textContent, "删除选中账号（3）");
+    assert.equal(layout.deleteSelectedAccountsBtn.textContent, "Delete selected account (3)");
 
     layout.selectAll.checked = false;
     layout.selectAll.dispatch("change", { target: layout.selectAll });

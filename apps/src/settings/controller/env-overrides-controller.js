@@ -29,7 +29,7 @@ export function createEnvOverridesController(deps = {}) {
       return;
     }
     dom.envOverridesHint.textContent = String(message || "").trim()
-      || "选择变量后可直接修改值；恢复默认会回退到启动时环境值或内置默认值。";
+      || "After selecting a variable, you can directly modify the value; restoring to default will fall back to the startup environment value or built-in default value.";
   }
 
   function setEnvOverrideDescription(message) {
@@ -37,7 +37,7 @@ export function createEnvOverridesController(deps = {}) {
       return;
     }
     dom.envOverrideDescription.textContent = String(message || "").trim()
-      || "这里会显示当前变量的作用说明。";
+      || "The description of the current variable will be displayed here.";
   }
 
   function readEnvOverrideCatalog() {
@@ -76,21 +76,21 @@ export function createEnvOverridesController(deps = {}) {
 
   function buildEnvOverrideHint(item, currentValue, prefix = "") {
     if (!item) {
-      return prefix || "请输入搜索词并从下拉中选择一个变量。";
+      return prefix || "Please enter a search term and select a variable from the drop-down.";
     }
     const scopeLabel = item.scope === "web"
       ? "Web"
       : item.scope === "desktop"
-        ? "桌面端"
-        : "服务端";
+        ? "Desktop"
+        : "Server";
     const parts = [];
     if (prefix) {
       parts.push(prefix);
     }
-    parts.push(`默认值：${formatEnvOverrideDisplayValue(item.defaultValue)}`);
-    parts.push(`当前值：${formatEnvOverrideDisplayValue(currentValue)}`);
-    parts.push(`作用域：${scopeLabel}`);
-    parts.push(item.applyMode === "restart" ? "保存后需重启相关进程" : "保存后热生效");
+    parts.push(`default value:${formatEnvOverrideDisplayValue(item.defaultValue)}`);
+    parts.push(`Current value:${formatEnvOverrideDisplayValue(currentValue)}`);
+    parts.push(`Scope:${scopeLabel}`);
+    parts.push(item.applyMode === "restart" ? "After saving, the relevant processes need to be restarted." : "The heat takes effect after saving");
     return parts.join("；");
   }
 
@@ -109,7 +109,7 @@ export function createEnvOverridesController(deps = {}) {
     if (catalog.length === 0) {
       const option = doc.createElement("option");
       option.value = "";
-      option.textContent = "未匹配到变量";
+      option.textContent = "No variable found";
       dom.envOverrideSelect.appendChild(option);
       dom.envOverrideSelect.disabled = true;
       dom.envOverrideSelect.value = "";
@@ -133,7 +133,7 @@ export function createEnvOverridesController(deps = {}) {
     const currentValue = item ? (overrides[item.key] ?? item.defaultValue ?? "") : "";
 
     if (dom.envOverrideNameValue) {
-      dom.envOverrideNameValue.textContent = item ? item.label : "未选择";
+      dom.envOverrideNameValue.textContent = item ? item.label : "Not selected";
     }
     if (dom.envOverrideKeyValue) {
       dom.envOverrideKeyValue.textContent = item ? item.key : "-";
@@ -142,18 +142,18 @@ export function createEnvOverridesController(deps = {}) {
       const scopeLabel = item?.scope === "web"
         ? "Web"
         : item?.scope === "desktop"
-          ? "桌面端"
-          : "服务端";
+          ? "Desktop"
+          : "Server";
       dom.envOverrideMeta.textContent = item
-        ? `${scopeLabel} · ${item.applyMode === "restart" ? "重启生效" : "热生效"}`
-        : "请先选择变量";
+        ? `${scopeLabel} · ${item.applyMode === "restart" ? "Restart takes effect" : "Thermal effect"}`
+        : "Please select a variable first";
     }
     if (dom.envOverrideValueInput) {
       dom.envOverrideValueInput.disabled = !item;
       dom.envOverrideValueInput.value = item ? currentValue : "";
       dom.envOverrideValueInput.placeholder = item
-        ? "留空并保存可恢复默认值"
-        : "请先选择变量";
+        ? "Leave blank and save to restore default values"
+        : "Please select a variable first";
     }
     if (dom.envOverridesSave) {
       dom.envOverridesSave.disabled = !item;
@@ -169,7 +169,7 @@ export function createEnvOverridesController(deps = {}) {
 
   function initEnvOverridesSetting() {
     envOverrideSelectedKey = "";
-    renderEnvOverrideEditor("", "选择变量后可直接修改值；恢复默认会回退到启动时环境值或内置默认值。");
+    renderEnvOverrideEditor("", "After selecting a variable, you can directly modify the value; restoring to default will fall back to the startup environment value or built-in default value.");
   }
 
   return {

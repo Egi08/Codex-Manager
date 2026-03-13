@@ -39,8 +39,8 @@ export function createUsageActions({
     } catch (err) {
       const message = String(err && err.message ? err.message : err || "").trim();
       dom.usageDetail.textContent = message
-        ? `用量刷新失败：${message}`
-        : "用量刷新失败";
+        ? `Usage refresh failed:${message}`
+        : "Usage refresh failed";
     }
     dom.refreshUsageSingle.disabled = false;
   }

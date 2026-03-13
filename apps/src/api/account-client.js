@@ -3,7 +3,7 @@ import { invoke, isTauriRuntime, rpcInvoke, withAddr } from "./transport.js";
 async function exportAccountsByDirectoryPicker(result) {
   const picker = globalThis.window && window.showDirectoryPicker;
   if (typeof picker !== "function") {
-    throw new Error("当前浏览器不支持目录导出，请使用 Chromium 内核浏览器或桌面端");
+    throw new Error("The current browser does not support directory export, please use Chromium Kernel browser or desktop");
   }
 
   let directoryHandle;
@@ -112,7 +112,7 @@ export async function serviceAccountImport(contents) {
 
 export async function serviceAccountImportByDirectory() {
   if (!isTauriRuntime()) {
-    throw new Error("浏览器模式暂不支持导入文件夹，请使用桌面端");
+    throw new Error("The browser mode does not currently support importing folders, please use the desktop version.");
   }
   return invoke("service_account_import_by_directory", withAddr());
 }
@@ -127,7 +127,7 @@ export async function serviceAccountExportByAccountFiles() {
 
 export async function localAccountDelete(accountId) {
   if (!isTauriRuntime()) {
-    return { ok: false, error: "浏览器模式不支持本地删除（请升级服务或使用桌面端）" };
+    return { ok: false, error: "Browser mode does not support local deletion (please upgrade the service or use the desktop version)" };
   }
   return invoke("local_account_delete", { accountId });
 }

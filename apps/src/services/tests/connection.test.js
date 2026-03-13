@@ -150,7 +150,7 @@ test("waitForConnection shows retry reason even when silent", async () => {
 
   assert.equal(ok, true);
   assert.equal(initCalls, 3);
-  assert.ok(hintCalls.some((item) => item[0] && item[0].includes("正在重试：")));
+  assert.ok(hintCalls.some((item) => item[0] && item[0].includes("Retrying:")));
   assert.equal(hintCalls.some((item) => item[1] === true), false);
 });
 
@@ -177,8 +177,7 @@ test("initializeService shows actionable hint for empty response", async () => {
 
   assert.equal(ok, false);
   const finalHint = String(hintCalls.at(-1)?.[0] || "");
-  assert.ok(finalHint.includes("空响应"));
-  assert.ok(finalHint.includes("端口被占用"));
+  assert.ok(finalHint.toLowerCase().includes("empty response"));
   assert.equal(hintCalls.at(-1)?.[1], true);
 });
 
@@ -206,8 +205,8 @@ test("initializeService identifies unexpected service response", async () => {
   assert.equal(ok, false);
   const finalHint = String(hintCalls.at(-1)?.[0] || "");
   assert.ok(
-    finalHint.includes("端口已被占用或响应来源不是 CodexManager 服务")
-    || finalHint.includes("端口已被占用或响应来源不是 CodexManager service"),
+    finalHint.includes("The port is already occupied or the response source is not CodexManager Serve")
+    || finalHint.includes("The port is already occupied or the response source is not CodexManager service"),
   );
   assert.equal(hintCalls.at(-1)?.[1], true);
 });

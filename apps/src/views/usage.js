@@ -7,31 +7,31 @@ import {
   parseCredits,
 } from "../utils/format.js";
 
-// 查找指定账号的用量快照
+// Find the usage snapshot of a specified account
 export function findUsage(accountId) {
   return state.usageList.find((item) => item.accountId === accountId);
 }
 
-// 打开用量弹窗
+// Open the usage pop-up window
 export function openUsageModal(account) {
   dom.modalUsage.classList.add("active");
-  dom.usageTitle.textContent = `用量查询 · ${account.label}`;
-  dom.usageDetail.textContent = "刷新中...";
+  dom.usageTitle.textContent = `Usage query · ${account.label}`;
+  dom.usageDetail.textContent = "Refreshing...";
   dom.usageProgress.innerHTML = "";
   state.currentUsageAccount = account;
 }
 
-// 关闭用量弹窗
+// Close usage pop-up window
 export function closeUsageModal() {
   dom.modalUsage.classList.remove("active");
   state.currentUsageAccount = null;
 }
 
-// 更新用量详情展示
+// Update usage details display
 export function renderUsageSnapshot(snapshot) {
   dom.usageProgress.innerHTML = "";
   if (!snapshot) {
-    dom.usageDetail.textContent = "暂无用量数据。";
+    dom.usageDetail.textContent = "No usage data yet.";
     return;
   }
 
@@ -50,10 +50,10 @@ export function renderUsageSnapshot(snapshot) {
         ? "warn"
         : "";
 
-  const primaryLabel = formatLimitLabel(snapshot.windowMinutes, "5小时用量");
+  const primaryLabel = formatLimitLabel(snapshot.windowMinutes, "5hourly dosage");
   const secondaryLabel = formatLimitLabel(
     snapshot.secondaryWindowMinutes,
-    "7天用量",
+    "7Daily dosage",
   );
 
   dom.usageProgress.appendChild(
@@ -74,9 +74,9 @@ export function renderUsageSnapshot(snapshot) {
 
   const credits = parseCredits(snapshot.creditsJson);
   if (credits && credits.balance != null) {
-    dom.usageDetail.textContent = `额度：${credits.balance}（${credits.unlimited ? "无限制" : "有限制"}）`;
+    dom.usageDetail.textContent = `Quota:${credits.balance}(${credits.unlimited ? "Unlimited" : "There are restrictions"})`;
   } else {
-    dom.usageDetail.textContent = "已刷新";
+    dom.usageDetail.textContent = "Refreshed";
   }
 }
 
@@ -88,7 +88,7 @@ function renderProgressRow(label, percent, resetsAt, level) {
   const left = document.createElement("span");
   left.textContent = label;
   const right = document.createElement("span");
-  right.textContent = percent == null ? "--" : `${percent}% 剩余`;
+  right.textContent = percent == null ? "--" : `${percent}% Remaining`;
   rowLabel.appendChild(left);
   rowLabel.appendChild(right);
   const track = document.createElement("div");
