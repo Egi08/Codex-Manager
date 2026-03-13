@@ -1,4 +1,4 @@
-// 全局状态：尽量集中管理 UI 与数据状态
+// Global status: centralized management as much as possible UI and data status
 export const state = {
   serviceAddr: "",
   serviceConnected: false,

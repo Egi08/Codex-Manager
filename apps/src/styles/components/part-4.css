@@ -168,7 +168,7 @@
   gap: 10px;
 }
 
-/* 弹窗内按钮统一为紧凑尺寸，保持与页面主按钮一致。 */
+/* The buttons in the pop-up window are unified into a compact size and remain consistent with the main button on the page. */
 .modal-footer button {
   padding: var(--btn-pad-y) var(--btn-pad-x);
   font-size: var(--btn-font-size);

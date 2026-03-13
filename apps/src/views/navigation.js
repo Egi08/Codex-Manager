@@ -18,14 +18,14 @@ export function createNavigationHandlers({ state, dom, closeThemePanel, onPageAc
     dom.pageSettings?.classList.toggle("active", page === "settings");
     dom.pageTitle.textContent =
       page === "dashboard"
-        ? "仪表盘"
+        ? "Dashboard"
         : page === "accounts"
-          ? "账号管理"
+          ? "Accounts"
           : page === "apikeys"
-            ? "平台密钥"
+            ? "Platform Keys"
             : page === "requestlogs"
-              ? "请求日志"
-              : "设置";
+              ? "Request Logs"
+              : "Settings";
     onPageActivated?.(page);
   }
 

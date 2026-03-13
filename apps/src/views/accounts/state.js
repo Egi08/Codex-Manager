@@ -25,7 +25,7 @@ export function buildGroupFilterOptions(accounts) {
   return [
     {
       value: "all",
-      label: "全部分组",
+      label: "All groups",
       count: list.length,
     },
     ...dynamicGroups,

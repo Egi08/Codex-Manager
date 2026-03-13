@@ -292,7 +292,7 @@
   background: #fff;
 }
 
-/* 账号表列宽微调：顺序更窄，可用状态更宽。 */
+/* Fine-tuning the column width of the account table: the order is narrower and the available status is wider. */
 .account-table thead th:nth-child(4),
 .account-table tbody td:nth-child(4) {
   width: 120px;

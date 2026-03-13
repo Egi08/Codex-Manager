@@ -37,12 +37,12 @@ export function createRequestLogBindings(config) {
       return;
     }
     const ok = await copyText(textToCopy);
-    copyBtn.textContent = ok ? "已复制" : "失败";
+    copyBtn.textContent = ok ? "Copied" : "fail";
     const token = String(Date.now());
     copyBtn.dataset.copyToken = token;
     setTimeout(() => {
       if (copyBtn.dataset.copyToken !== token) return;
-      copyBtn.textContent = "复制";
+      copyBtn.textContent = "copy";
     }, 900);
   }
 

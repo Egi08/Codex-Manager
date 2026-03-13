@@ -16,7 +16,7 @@ function deferred() {
     resolve = res;
     reject = rej;
   });
-  // 中文注释：避免某些取消路径下 deferred promise 未被 await 时触发 unhandledRejection。
+  // Chinese Note: Avoid certain cancellation paths deferred promise been await triggered when unhandledRejection.
   promise.catch(() => {});
   return { promise, resolve, reject };
 }
@@ -86,8 +86,8 @@ test("refreshAccountsPage falls back to local mode when backend does not return 
               return {
                 result: {
                   items: [
-                    { id: "acc-1", label: "账号1", groupName: "A组", sort: 1 },
-                    { id: "acc-2", label: "账号2", groupName: "A组", sort: 2 },
+                    { id: "acc-1", label: "account1", groupName: "AGroup", sort: 1 },
+                    { id: "acc-2", label: "account2", groupName: "AGroup", sort: 2 },
                   ],
                 },
               };
@@ -133,8 +133,8 @@ test("hydrateFromStartupSnapshot fills startup cache state in one shot", async (
               return {
                 result: {
                   accounts: [
-                    { id: "acc-1", label: "账号1", groupName: "TEAM", sort: 0, status: "active" },
-                    { id: "acc-2", label: "账号2", groupName: "TEAM", sort: 1, status: "active" },
+                    { id: "acc-1", label: "account1", groupName: "TEAM", sort: 0, status: "active" },
+                    { id: "acc-2", label: "account2", groupName: "TEAM", sort: 1, status: "active" },
                   ],
                   usageSnapshots: [
                     { accountId: "acc-1", availabilityStatus: "available", usedPercent: 20, windowMinutes: 300 },
@@ -150,7 +150,7 @@ test("hydrateFromStartupSnapshot fills startup cache state in one shot", async (
                     secondaryRemainPercent: 60,
                   },
                   apiKeys: [
-                    { id: "gk_1", name: "主 Key", protocolType: "openai_compat", status: "active" },
+                    { id: "gk_1", name: "host Key", protocolType: "openai_compat", status: "active" },
                   ],
                   apiModelOptions: [
                     { slug: "gpt-5.3-codex", displayName: "GPT-5.3 Codex" },

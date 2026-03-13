@@ -42,9 +42,9 @@ function parseFiniteNumber(value) {
   return null;
 }
 
-// 时间与用量展示相关工具函数
+// Time and usage display related tool functions
 export function formatTs(ts, options = {}) {
-  const emptyLabel = options.emptyLabel || "未知";
+  const emptyLabel = options.emptyLabel || "unknown";
   if (!ts) return emptyLabel;
   const date = new Date(ts * 1000);
   if (Number.isNaN(date.getTime())) return emptyLabel;
@@ -86,17 +86,17 @@ export function formatLimitLabel(windowMinutes, fallback) {
       1,
       Math.floor((minutes + ROUNDING_BIAS) / MINUTES_PER_HOUR),
     );
-    return `${hours}小时用量`;
+    return `${hours}hourly dosage`;
   }
-  if (minutes <= MINUTES_PER_WEEK + ROUNDING_BIAS) return "7天用量";
-  if (minutes <= MINUTES_PER_MONTH + ROUNDING_BIAS) return "30天用量";
-  return "年度用量";
+  if (minutes <= MINUTES_PER_WEEK + ROUNDING_BIAS) return "7Daily dosage";
+  if (minutes <= MINUTES_PER_MONTH + ROUNDING_BIAS) return "30Daily dosage";
+  return "Annual usage";
 }
 
 export function formatResetLabel(ts) {
-  if (!ts) return "重置：--";
+  if (!ts) return "Reset:--";
   const date = new Date(ts * 1000);
-  if (Number.isNaN(date.getTime())) return "重置：--";
+  if (Number.isNaN(date.getTime())) return "Reset:--";
   const now = new Date();
   const sameDay =
     date.getFullYear() === now.getFullYear() &&
@@ -105,11 +105,11 @@ export function formatResetLabel(ts) {
   const hh = String(date.getHours()).padStart(2, "0");
   const mm = String(date.getMinutes()).padStart(2, "0");
   if (sameDay) {
-    return `重置：${hh}:${mm}`;
+    return `Reset:${hh}:${mm}`;
   }
   const day = date.getDate();
   const month = date.getMonth() + 1;
-  return `重置：${month}月${day}日 ${hh}:${mm}`;
+  return `Reset:${month}moon${day}day ${hh}:${mm}`;
 }
 
 function isInactiveAccount(account) {
@@ -118,22 +118,22 @@ function isInactiveAccount(account) {
 
 export function calcAvailability(usage, account = null) {
   if (isInactiveAccount(account)) {
-    return { text: "不可用", level: "bad" };
+    return { text: "Not available", level: "bad" };
   }
-  if (!usage) return { text: "未知", level: "unknown" };
+  if (!usage) return { text: "unknown", level: "unknown" };
   const normalizedStatus = String(usage.availabilityStatus || "").trim().toLowerCase();
   if (normalizedStatus) {
     if (normalizedStatus === "available") {
-      return { text: "可用", level: "ok" };
+      return { text: "Available", level: "ok" };
     }
     if (normalizedStatus === "primary_window_available_only") {
-      return { text: "单窗口可用", level: "ok" };
+      return { text: "Single window available", level: "ok" };
     }
     if (normalizedStatus === "unavailable") {
-      return { text: "不可用", level: "bad" };
+      return { text: "Not available", level: "bad" };
     }
     if (normalizedStatus === "unknown") {
-      return { text: "未知", level: "unknown" };
+      return { text: "unknown", level: "unknown" };
     }
   }
   const secondary = usage.secondaryUsedPercent;
@@ -143,21 +143,21 @@ export function calcAvailability(usage, account = null) {
   const secondaryPresent = secondary != null || secondaryWindow != null;
   const secondaryMissing = secondary == null || secondaryWindow == null;
   if (primaryMissing) {
-    return { text: "用量缺失", level: "bad" };
+    return { text: "Missing dosage", level: "bad" };
   }
   if (primary != null && primary >= 100) {
-    return { text: "5小时已用尽", level: "warn" };
+    return { text: "5 hourss have been exhausted", level: "warn" };
   }
   if (!secondaryPresent) {
-    return { text: "单窗口可用", level: "ok" };
+    return { text: "Single window available", level: "ok" };
   }
   if (secondaryMissing) {
-    return { text: "用量缺失", level: "bad" };
+    return { text: "Missing dosage", level: "bad" };
   }
   if (secondary != null && secondary >= 100) {
-    return { text: "7日已用尽", level: "bad" };
+    return { text: "7days have been exhausted", level: "bad" };
   }
-  return { text: "可用", level: "ok" };
+  return { text: "Available", level: "ok" };
 }
 
 function normalizePercent(value) {

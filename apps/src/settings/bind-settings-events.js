@@ -90,7 +90,7 @@ export function bindSettingsEvents(context) {
       }).catch((err) => {
         saveUpdateAutoCheckSetting(previousEnabled);
         dom.autoCheckUpdate.checked = previousEnabled;
-        showToast(`保存失败：${normalizeErrorMessage(err)}`, "error");
+        showToast(`Save failed:${normalizeErrorMessage(err)}`, "error");
       });
     });
   }
@@ -146,12 +146,12 @@ export function bindSettingsEvents(context) {
         if (isTauriRuntime()) {
           return applyRouteStrategyToService(resolved, { silent: false });
         }
-        showToast(`已切换为${routeStrategyLabel(resolved)}`);
+        showToast(`Switched to${routeStrategyLabel(resolved)}`);
         return true;
       }).catch((err) => {
         saveRouteStrategySetting(previousSelected);
         setRouteStrategySelect(previousSelected);
-        showToast(`切换失败：${normalizeErrorMessage(err)}`, "error");
+        showToast(`Switch failed:${normalizeErrorMessage(err)}`, "error");
       });
     });
   }
@@ -188,12 +188,12 @@ export function bindSettingsEvents(context) {
         if (isTauriRuntime()) {
           return applyCpaNoCookieHeaderModeToService(resolved, { silent: false });
         }
-        showToast(resolved ? "已启用请求头收敛策略" : "已关闭请求头收敛策略");
+        showToast(resolved ? "Request header convergence policy enabled" : "Request header convergence policy turned off");
         return true;
       }).catch((err) => {
         saveCpaNoCookieHeaderModeSetting(previousEnabled);
         setCpaNoCookieHeaderModeToggle(previousEnabled);
-        showToast(`切换失败：${normalizeErrorMessage(err)}`, "error");
+        showToast(`Switch failed:${normalizeErrorMessage(err)}`, "error");
       });
     });
   }
@@ -201,7 +201,7 @@ export function bindSettingsEvents(context) {
   if (dom.upstreamProxySave && dom.upstreamProxySave.dataset.bound !== "1") {
     dom.upstreamProxySave.dataset.bound = "1";
     dom.upstreamProxySave.addEventListener("click", () => {
-      void withButtonBusy(dom.upstreamProxySave, "保存中...", async () => {
+      void withButtonBusy(dom.upstreamProxySave, "Saving...", async () => {
         const previousValue = readUpstreamProxyUrlSetting();
         const value = normalizeUpstreamProxyUrl(dom.upstreamProxyUrlInput ? dom.upstreamProxyUrlInput.value : "");
         saveUpstreamProxyUrlSetting(value);
@@ -218,12 +218,12 @@ export function bindSettingsEvents(context) {
             return;
           }
           setUpstreamProxyHint(upstreamProxyHintText);
-          showToast(resolved ? "上游代理已保存并生效" : "已清空上游代理，恢复直连");
+          showToast(resolved ? "The upstream proxy has been saved and taken into effect" : "The upstream proxy has been cleared and direct connection restored");
         } catch (err) {
           saveUpstreamProxyUrlSetting(previousValue);
           setUpstreamProxyInput(previousValue);
-          setUpstreamProxyHint(`保存失败：${normalizeErrorMessage(err)}`);
-          showToast(`保存失败：${normalizeErrorMessage(err)}`, "error");
+          setUpstreamProxyHint(`Save failed:${normalizeErrorMessage(err)}`);
+          showToast(`Save failed:${normalizeErrorMessage(err)}`, "error");
         }
       });
     });
@@ -232,7 +232,7 @@ export function bindSettingsEvents(context) {
   if (dom.gatewayTransportSave && dom.gatewayTransportSave.dataset.bound !== "1") {
     dom.gatewayTransportSave.dataset.bound = "1";
     dom.gatewayTransportSave.addEventListener("click", () => {
-      void withButtonBusy(dom.gatewayTransportSave, "保存中...", async () => {
+      void withButtonBusy(dom.gatewayTransportSave, "Saving...", async () => {
         const previousSettings = readGatewayTransportSetting();
         const parsed = readGatewayTransportForm();
         if (!parsed.ok) {
@@ -256,12 +256,12 @@ export function bindSettingsEvents(context) {
             return;
           }
           setGatewayTransportHint(gatewayTransportHintText);
-          showToast("网关传输设置已保存");
+          showToast("Gateway transport settings saved");
         } catch (err) {
           saveGatewayTransportSetting(previousSettings);
           setGatewayTransportForm(previousSettings);
-          setGatewayTransportHint(`保存失败：${normalizeErrorMessage(err)}`);
-          showToast(`保存失败：${normalizeErrorMessage(err)}`, "error");
+          setGatewayTransportHint(`Save failed:${normalizeErrorMessage(err)}`);
+          showToast(`Save failed:${normalizeErrorMessage(err)}`, "error");
         }
       });
     });
@@ -270,7 +270,7 @@ export function bindSettingsEvents(context) {
   if (dom.backgroundTasksSave && dom.backgroundTasksSave.dataset.bound !== "1") {
     dom.backgroundTasksSave.dataset.bound = "1";
     dom.backgroundTasksSave.addEventListener("click", () => {
-      void withButtonBusy(dom.backgroundTasksSave, "保存中...", async () => {
+      void withButtonBusy(dom.backgroundTasksSave, "Saving...", async () => {
         const previousSettings = readBackgroundTasksSetting();
         const parsed = readBackgroundTasksForm();
         if (!parsed.ok) {
@@ -292,12 +292,12 @@ export function bindSettingsEvents(context) {
             return;
           }
           updateBackgroundTasksHint([]);
-          showToast("后台任务配置已保存");
+          showToast("Background task configuration saved");
         } catch (err) {
           saveBackgroundTasksSetting(previousSettings);
           setBackgroundTasksForm(previousSettings);
           updateBackgroundTasksHint(backgroundTasksRestartKeysDefault);
-          showToast(`保存失败：${normalizeErrorMessage(err)}`, "error");
+          showToast(`Save failed:${normalizeErrorMessage(err)}`, "error");
         }
       });
     });
@@ -306,10 +306,10 @@ export function bindSettingsEvents(context) {
   if (dom.envOverridesSave && dom.envOverridesSave.dataset.bound !== "1") {
     dom.envOverridesSave.dataset.bound = "1";
     dom.envOverridesSave.addEventListener("click", () => {
-      void withButtonBusy(dom.envOverridesSave, "保存中...", async () => {
+      void withButtonBusy(dom.envOverridesSave, "Saving...", async () => {
         const item = findEnvOverrideCatalogItem(getEnvOverrideSelectedKey());
         if (!item) {
-          const message = "请先选择一个环境变量";
+          const message = "Please select an environment variable first";
           setEnvOverridesHint(message);
           showToast(message, "error");
           return;
@@ -319,9 +319,9 @@ export function bindSettingsEvents(context) {
           : "";
         const currentValue = readEnvOverridesSetting()[item.key] ?? item.defaultValue ?? "";
         if (nextValue === currentValue) {
-          const message = buildEnvOverrideHint(item, currentValue, "配置未变化");
+          const message = buildEnvOverrideHint(item, currentValue, "Configuration unchanged");
           setEnvOverridesHint(message);
-          showToast("配置未变化");
+          showToast("Configuration unchanged");
           return;
         }
         try {
@@ -338,13 +338,13 @@ export function bindSettingsEvents(context) {
               findEnvOverrideCatalogItem(item.key, normalizeEnvOverrideCatalog(settings.envOverrideCatalog))
                 || item,
               resolved[item.key] ?? nextValue,
-              "已保存",
+              "saved",
             ),
           );
-          showToast("高级环境变量已保存");
+          showToast("Advanced environment variables saved");
         } catch (err) {
-          setEnvOverridesHint(`保存失败：${normalizeErrorMessage(err)}`);
-          showToast(`保存失败：${normalizeErrorMessage(err)}`, "error");
+          setEnvOverridesHint(`Save failed:${normalizeErrorMessage(err)}`);
+          showToast(`Save failed:${normalizeErrorMessage(err)}`, "error");
         }
       });
     });
@@ -353,10 +353,10 @@ export function bindSettingsEvents(context) {
   if (dom.envOverrideReset && dom.envOverrideReset.dataset.bound !== "1") {
     dom.envOverrideReset.dataset.bound = "1";
     dom.envOverrideReset.addEventListener("click", () => {
-      void withButtonBusy(dom.envOverrideReset, "恢复中...", async () => {
+      void withButtonBusy(dom.envOverrideReset, "Recovering...", async () => {
         const item = findEnvOverrideCatalogItem(getEnvOverrideSelectedKey());
         if (!item) {
-          const message = "请先选择一个环境变量";
+          const message = "Please select an environment variable first";
           setEnvOverridesHint(message);
           showToast(message, "error");
           return;
@@ -371,12 +371,12 @@ export function bindSettingsEvents(context) {
           saveEnvOverridesSetting(resolved);
           renderEnvOverrideEditor(
             item.key,
-            buildEnvOverrideHint(item, resolved[item.key] ?? item.defaultValue ?? "", "已恢复默认"),
+            buildEnvOverrideHint(item, resolved[item.key] ?? item.defaultValue ?? "", "Restored to default"),
           );
-          showToast("已恢复默认值");
+          showToast("Defaults restored");
         } catch (err) {
-          setEnvOverridesHint(`恢复默认失败：${normalizeErrorMessage(err)}`);
-          showToast(`恢复默认失败：${normalizeErrorMessage(err)}`, "error");
+          setEnvOverridesHint(`Restoring default failed:${normalizeErrorMessage(err)}`);
+          showToast(`Restoring default failed:${normalizeErrorMessage(err)}`, "error");
         }
       });
     });
@@ -437,7 +437,7 @@ export function bindSettingsEvents(context) {
         saveLowTransparencySetting(previousEnabled);
         lowTransparencyToggle.checked = previousEnabled;
         applyLowTransparencySetting(previousEnabled);
-        showToast(`保存失败：${normalizeErrorMessage(err)}`, "error");
+        showToast(`Save failed:${normalizeErrorMessage(err)}`, "error");
       });
     });
   }
@@ -461,7 +461,7 @@ export function bindSettingsEvents(context) {
   if (dom.webAccessPasswordSave && dom.webAccessPasswordSave.dataset.bound !== "1") {
     dom.webAccessPasswordSave.dataset.bound = "1";
     dom.webAccessPasswordSave.addEventListener("click", () => {
-      void withButtonBusy(dom.webAccessPasswordSave, "保存中...", async () => {
+      void withButtonBusy(dom.webAccessPasswordSave, "Saving...", async () => {
         await saveWebAccessPassword("settings");
       });
     });
@@ -470,7 +470,7 @@ export function bindSettingsEvents(context) {
   if (dom.webAccessPasswordClear && dom.webAccessPasswordClear.dataset.bound !== "1") {
     dom.webAccessPasswordClear.dataset.bound = "1";
     dom.webAccessPasswordClear.addEventListener("click", () => {
-      void withButtonBusy(dom.webAccessPasswordClear, "清除中...", async () => {
+      void withButtonBusy(dom.webAccessPasswordClear, "Clearing...", async () => {
         await clearWebAccessPassword("settings");
       });
     });
@@ -479,7 +479,7 @@ export function bindSettingsEvents(context) {
   if (dom.webAccessPasswordQuickSave && dom.webAccessPasswordQuickSave.dataset.bound !== "1") {
     dom.webAccessPasswordQuickSave.dataset.bound = "1";
     dom.webAccessPasswordQuickSave.addEventListener("click", () => {
-      void withButtonBusy(dom.webAccessPasswordQuickSave, "保存中...", async () => {
+      void withButtonBusy(dom.webAccessPasswordQuickSave, "Saving...", async () => {
         await saveWebAccessPassword("quick");
       });
     });
@@ -488,7 +488,7 @@ export function bindSettingsEvents(context) {
   if (dom.webAccessPasswordQuickClear && dom.webAccessPasswordQuickClear.dataset.bound !== "1") {
     dom.webAccessPasswordQuickClear.dataset.bound = "1";
     dom.webAccessPasswordQuickClear.addEventListener("click", () => {
-      void withButtonBusy(dom.webAccessPasswordQuickClear, "清除中...", async () => {
+      void withButtonBusy(dom.webAccessPasswordQuickClear, "Clearing...", async () => {
         await clearWebAccessPassword("quick");
       });
     });

@@ -101,7 +101,7 @@ export function ensureAutoRefreshTimer(
     return false;
   }
   let tickInFlight = null;
-  // 中文注释：统一从这里创建定时器，避免启动链路多个入口重复 setInterval 导致刷新风暴。
+  // Chinese note: Create timers uniformly from here to avoid duplication of multiple entries in the startup link setInterval Causes refresh storm.
   stateRef.autoRefreshTimer = setInterval(() => {
     if (tickInFlight) return;
     tickInFlight = Promise.resolve()

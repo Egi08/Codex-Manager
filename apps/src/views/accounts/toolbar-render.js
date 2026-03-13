@@ -41,10 +41,10 @@ export function renderAccountsRefreshProgress(progress = getRefreshAllProgress()
     node.textContent = "";
     return;
   }
-  const primaryText = `刷新进度 ${completed}/${total}，剩余 ${remaining} 项`;
+  const primaryText = `Refresh progress ${completed}/${total}, remaining ${remaining} item`;
   const lastTaskLabel = String(progress?.lastTaskLabel || "").trim();
   node.hidden = false;
-  node.textContent = lastTaskLabel ? `${primaryText} · 最近完成：${lastTaskLabel}` : primaryText;
+  node.textContent = lastTaskLabel ? `${primaryText} · Recently completed:${lastTaskLabel}` : primaryText;
 }
 
 function getGroupOptions(accounts) {
@@ -53,7 +53,7 @@ function getGroupOptions(accounts) {
     groupOptionsAccountsRef = accounts;
     groupOptionsCache = buildGroupFilterOptions(list);
   } else if (Array.isArray(groupOptionsCache) && groupOptionsCache.length > 0) {
-    // 保持“全部分组”计数与当前账号数量一致。
+    // Keep“All groups”The count is consistent with the current number of accounts.
     groupOptionsCache[0] = {
       ...groupOptionsCache[0],
       count: list.length,
@@ -68,7 +68,7 @@ function syncGroupFilterSelect(options, optionsKey) {
   const safeOptions = Array.isArray(options) ? options : [];
   const nextValues = new Set(safeOptions.map((item) => item.value));
 
-  // 中文注释：分组来自实时账号数据；若分组被删除/重命名，不自动回退会导致列表“看似空白”且用户难定位原因。
+  // Chinese note: Grouping comes from real-time account data; if the grouping is deleted/Renaming without automatic rollback will result in a list“seemingly blank”And it is difficult for users to locate the cause.
   if (!nextValues.has(state.accountGroupFilter)) {
     state.accountGroupFilter = "all";
   }

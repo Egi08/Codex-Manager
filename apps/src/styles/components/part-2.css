@@ -53,7 +53,7 @@
   min-height: 0;
 }
 
-/* 各页面统一内容版心，避免大屏拉伸导致信息稀疏。 */
+/* Unify the center of content on each page to avoid sparse information caused by stretching on a large screen. */
 #pageDashboard .stats-grid,
 #pageDashboard .dashboard-duo,
 #pageAccounts .accounts-toolbar,
@@ -521,7 +521,7 @@
   box-shadow: none;
 }
 
-/* 各页面主操作按钮统一为紧凑尺寸，避免视觉不一致。 */
+/* The main operation buttons on each page are unified into a compact size to avoid visual inconsistency. */
 #pageApiKeys .api-keys-toolbar > button,
 #pageRequestLogs .toolbar-actions > button,
 #pageSettings .settings-row > button,

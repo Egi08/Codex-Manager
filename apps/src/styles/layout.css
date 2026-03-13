@@ -458,7 +458,7 @@
     min-height: auto;
     height: auto;
     display: grid;
-    /* 顶部快捷设置统一成 标签 / 主设置 / 补充区 三列，避免继续依赖旧的单行补丁样式。 */
+    /* The top shortcut settings are unified into Label / main settings / Supplementary area Three columns to avoid continuing to rely on the old single-row patch style. */
     grid-template-columns: minmax(140px, 176px) minmax(280px, 1.35fr) minmax(
             220px,
             1fr
@@ -976,7 +976,7 @@
             );
 }
 
-/* Dark 主题下，设置页有一批独立浅色控件，需要单独压暗。 */
+/* Dark Under the theme, the settings page has a batch of independent light-colored controls that need to be darkened separately. */
 body[data-theme="dark"] #pageSettings .settings-sheet {
     background: linear-gradient(
         180deg,

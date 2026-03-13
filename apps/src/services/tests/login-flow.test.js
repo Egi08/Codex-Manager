@@ -8,7 +8,7 @@ import { createLoginFlow } from "../login-flow.js";
 function createFakeButton() {
   const classes = new Set();
   return {
-    textContent: "授权中",
+    textContent: "Authorizing",
     style: { minWidth: "" },
     dataset: {},
     disabled: false,

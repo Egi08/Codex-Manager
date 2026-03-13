@@ -32,10 +32,10 @@ export function createFeedbackHandlers({ dom }) {
   }
 
   function showConfirmDialog({
-    title = "确认操作",
-    message = "请确认是否继续。",
-    confirmText = "确定",
-    cancelText = "取消",
+    title = "Confirm action",
+    message = "Please confirm whether to continue.",
+    confirmText = "Sure",
+    cancelText = "Cancel",
   } = {}) {
     if (
       !dom.modalConfirm

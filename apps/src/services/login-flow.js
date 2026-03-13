@@ -4,7 +4,7 @@ import { createAbortError, isAbortError, sleep } from "../utils/request.js";
 function parseCallbackUrl(raw) {
   const value = String(raw || "").trim();
   if (!value) {
-    return { error: "请粘贴回调链接" };
+    return { error: "Please paste the callback link" };
   }
   let url;
   try {
@@ -13,13 +13,13 @@ function parseCallbackUrl(raw) {
     try {
       url = new URL(`http://${value}`);
     } catch (_error) {
-      return { error: "回调链接格式不正确" };
+      return { error: "Callback link format is incorrect" };
     }
   }
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state");
   if (!code || !state) {
-    return { error: "回调链接缺少 code/state" };
+    return { error: "Callback link missing code/state" };
   }
   const redirectUri = `${url.origin}${url.pathname}`;
   return { code, state, redirectUri };
@@ -38,12 +38,12 @@ async function waitForLogin(loginId, { dom, signal, api: apiClient }) {
     });
     if (res && res.status === "success") return true;
     if (res && res.status === "failed") {
-      dom.loginHint.textContent = `登录失败：${res.error || "未知错误"}`;
+      dom.loginHint.textContent = `Login failed:${res.error || "unknown error"}`;
       return false;
     }
     await sleep(1500, signal);
   }
-  dom.loginHint.textContent = "登录超时，请重试。";
+  dom.loginHint.textContent = "Login timed out, please try again.";
   return false;
 }
 
@@ -71,10 +71,10 @@ export function createLoginFlow({
     abortActiveLogin();
     const controller = new AbortController();
     activeLoginAbortController = controller;
-    await withButtonBusy(dom.submitLogin, "授权中...", async () => {
+    await withButtonBusy(dom.submitLogin, "Authorizing...", async () => {
       const ok = await ensureConnected();
       if (!ok) return;
-      dom.loginUrl.value = "生成授权链接中...";
+      dom.loginUrl.value = "Generating authorization link...";
       try {
         const res = await apiClient.serviceLoginStart({
           loginType: "chatgpt",
@@ -87,7 +87,7 @@ export function createLoginFlow({
           return;
         }
         if (res && res.error) {
-          dom.loginHint.textContent = `登录失败：${res.error}`;
+          dom.loginHint.textContent = `Login failed:${res.error}`;
           dom.loginUrl.value = "";
           return;
         }
@@ -98,12 +98,12 @@ export function createLoginFlow({
             return;
           }
           if (res.warning) {
-            dom.loginHint.textContent = `注意：${res.warning}。如无法回调，可在下方粘贴回调链接手动解析。`;
+            dom.loginHint.textContent = `Notice:${res.warning}. If the callback cannot be made, you can paste the callback link below to manually resolve it.`;
           } else {
-            dom.loginHint.textContent = "已打开浏览器，请完成授权。";
+            dom.loginHint.textContent = "The browser has been opened, please complete the authorization.";
           }
         } else {
-          dom.loginHint.textContent = "未获取到授权链接，请重试。";
+          dom.loginHint.textContent = "The authorization link was not obtained, please try again.";
         }
         if (controller.signal.aborted) {
           return;
@@ -123,14 +123,14 @@ export function createLoginFlow({
           });
           closeAccountModal();
         } else {
-          dom.loginHint.textContent = "登录失败，请重试。";
+          dom.loginHint.textContent = "Login failed, please try again.";
         }
       } catch (err) {
         if (isAbortError(err)) {
           return;
         }
         dom.loginUrl.value = "";
-        dom.loginHint.textContent = "登录失败，请检查服务状态。";
+        dom.loginHint.textContent = "Login failed, please check the service status.";
       } finally {
         if (activeLoginAbortController === controller) {
           activeLoginAbortController = null;
@@ -149,10 +149,10 @@ export function createLoginFlow({
       dom.loginHint.textContent = parsed.error;
       return;
     }
-    await withButtonBusy(dom.manualCallbackSubmit, "解析中...", async () => {
+    await withButtonBusy(dom.manualCallbackSubmit, "Parsing...", async () => {
       const ok = await ensureConnected();
       if (!ok) return;
-      dom.loginHint.textContent = "解析回调中...";
+      dom.loginHint.textContent = "Parsing callback...";
       try {
         const res = await apiClient.serviceLoginComplete(
           parsed.state,
@@ -160,7 +160,7 @@ export function createLoginFlow({
           parsed.redirectUri,
         );
         if (res && res.ok) {
-          dom.loginHint.textContent = "登录成功，正在刷新...";
+          dom.loginHint.textContent = "Login successful, refreshing...";
           await refreshAll();
           await refreshAccountsPage?.({
             latestOnly: true,
@@ -170,10 +170,10 @@ export function createLoginFlow({
           closeAccountModal();
           return;
         }
-        const msg = res && res.error ? res.error : "解析失败";
-        dom.loginHint.textContent = `登录失败：${msg}`;
+        const msg = res && res.error ? res.error : "Parsing failed";
+        dom.loginHint.textContent = `Login failed:${msg}`;
       } catch (err) {
-        dom.loginHint.textContent = `登录失败：${String(err)}`;
+        dom.loginHint.textContent = `Login failed:${String(err)}`;
       }
     });
   }

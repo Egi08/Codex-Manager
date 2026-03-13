@@ -9,7 +9,7 @@ export function isTauriRuntime() {
 export async function invoke(method, params, options = {}) {
   const tauri = globalThis.window && window.__TAURI__;
   if (!tauri || !tauri.core || !tauri.core.invoke) {
-    throw new Error("桌面接口不可用（请在桌面端运行）");
+    throw new Error("Desktop interface is not available (please run on desktop)");
   }
   const invokeOptions = options && typeof options === "object" ? options : {};
   const res = await runWithControl(
@@ -34,7 +34,7 @@ export async function invoke(method, params, options = {}) {
     try {
       throw new Error(JSON.stringify(err));
     } catch {
-      throw new Error("RPC 调用失败");
+      throw new Error("RPC call failed");
     }
   }
 
@@ -104,7 +104,7 @@ export async function rpcInvoke(method, params, options = {}) {
     },
   );
   if (!response.ok) {
-    throw new Error(`RPC 请求失败（HTTP ${response.status}）`);
+    throw new Error(`RPC Request failed (HTTP ${response.status})`);
   }
   const payload = await response.json();
   const rpcError = unwrapRpcError(payload);
@@ -154,7 +154,7 @@ function resolveBusinessErrorMessage(payload) {
     if (err && typeof err === "object" && typeof err.message === "string" && err.message.trim()) {
       return err.message;
     }
-    return "操作失败";
+    return "Operation failed";
   }
   if (typeof err === "string" && err.trim()) {
     return err;
@@ -180,7 +180,7 @@ async function getRpcToken(options = {}) {
   });
   const normalized = String(token || "").trim();
   if (!normalized) {
-    throw new Error("RPC 令牌不可用");
+    throw new Error("RPC Token not available");
   }
   rpcTokenCache = normalized;
   return rpcTokenCache;
@@ -227,7 +227,7 @@ export async function requestlogListViaHttpRpc(query, limit, options = {}) {
     },
   );
   if (!response.ok) {
-    throw new Error(`RPC 请求失败（HTTP ${response.status}）`);
+    throw new Error(`RPC Request failed (HTTP ${response.status})`);
   }
   const payload = await response.json();
   const rpcError = unwrapRpcError(payload);
@@ -255,7 +255,7 @@ export async function invokeFirst(methods, params) {
   if (lastErr) {
     throw lastErr;
   }
-  throw new Error("未配置可用命令");
+  throw new Error("No available commands configured");
 }
 
 export function withAddr(extra) {

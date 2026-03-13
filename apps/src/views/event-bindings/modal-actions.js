@@ -117,7 +117,7 @@ export function bindModalActionEvents({
 
   if (dom.createApiKeyBtn) dom.createApiKeyBtn.addEventListener("click", async () => {
     openApiKeyModal();
-    // 中文注释：先用本地缓存秒开；仅在模型列表为空时再后台懒加载，避免弹窗开关被网络拖慢。
+    // Chinese note: First use local cache to open in seconds; only lazily load in the background when the model list is empty to avoid the pop-up window being slowed down by the network.
     if (state.apiModelOptions && state.apiModelOptions.length > 0) {
       return;
     }
@@ -131,7 +131,7 @@ export function bindModalActionEvents({
         await refreshApiModels({ refreshRemote: true });
       }
     } catch (err) {
-      showToast(`模型列表刷新失败：${err instanceof Error ? err.message : String(err)}`, "error");
+      showToast(`Model list refresh failed:${err instanceof Error ? err.message : String(err)}`, "error");
       return;
     }
     if (currentSeq !== apiModelLoadSeq) return;
@@ -153,9 +153,9 @@ export function bindModalActionEvents({
     if (!dom.loginUrl.value) return;
     const ok = await copyText(dom.loginUrl.value);
     if (ok) {
-      showToast("授权链接已复制");
+      showToast("Authorization link copied");
     } else {
-      showToast("复制失败，请手动复制链接", "error");
+      showToast("Copy failed, please copy the link manually", "error");
     }
   });
   if (dom.manualCallbackSubmit) dom.manualCallbackSubmit.addEventListener("click", handleManualCallback);
@@ -170,9 +170,9 @@ export function bindModalActionEvents({
     if (!dom.apiKeyValue.value) return;
     const ok = await copyText(dom.apiKeyValue.value);
     if (ok) {
-      showToast("平台密钥已复制");
+      showToast("Platform key copied");
     } else {
-      showToast("复制失败，请手动复制", "error");
+      showToast("Copy failed, please copy manually", "error");
     }
   });
   if (dom.inputApiKeyModel && dom.inputApiKeyReasoning) {

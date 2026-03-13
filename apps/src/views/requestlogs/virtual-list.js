@@ -41,8 +41,8 @@ export function recycleLogRowsIfNeeded(config) {
     return;
   }
   const removeCount = rows.length - domRecycleTo;
-  // 中文注释：避免对每一行调用 getBoundingClientRect/offsetHeight（强制同步布局，滚动时很容易卡顿）。
-  // 这里抽样一行高度来估算回收高度即可；配合 error/path 的摘要展示，行高波动很小。
+  // Chinese comment: avoid calling on every line getBoundingClientRect/offsetHeight(Forcing synchronized layout, it is easy to get stuck when scrolling).
+  // Here you can sample the height of a row to estimate the recycling height; cooperate error/path The summary shows that the row height fluctuates very little.
   const sampleHeight = getRowHeight(rows[0], fallbackRowHeight);
   if (Number.isFinite(sampleHeight) && sampleHeight > 0) {
     windowState.recycledRowHeight = sampleHeight;

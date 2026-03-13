@@ -121,7 +121,7 @@ test("deleteSelectedAccounts removes selected ids after bulk delete succeeds", a
     assert.deepEqual(invokeCalls[0].params.accountIds, ["acc-1", "acc-2"]);
     assert.equal(localState.selectedAccountIds.size, 0);
     assert.equal(refreshCount, 1);
-    assert.deepEqual(toasts, [{ message: "已删除 2 个账号", type: "info" }]);
+    assert.deepEqual(toasts, [{ message: "Deleted 2 accounts", type: "info" }]);
   } finally {
     globalThis.window = previousWindow;
   }
@@ -181,8 +181,8 @@ test("deleteSelectedAccounts falls back to single delete when bulk command is un
     assert.deepEqual(Array.from(localState.selectedAccountIds), ["acc-2"]);
     assert.equal(refreshCount, 1);
     assert.deepEqual(toasts, [
-      { message: "已删除 1 个账号，失败 1 个", type: "info" },
-      { message: "首个失败账号 acc-2: delete failed", type: "error" },
+      { message: "Deleted 1 account, failed 1 indivual", type: "info" },
+      { message: "First failed account acc-2: delete failed", type: "error" },
     ]);
   } finally {
     globalThis.window = previousWindow;

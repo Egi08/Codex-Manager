@@ -28,7 +28,7 @@ export function createServiceLifecycle({
     dom.serviceToggleBtn.checked = state.serviceConnected;
     dom.serviceToggleBtn.setAttribute("aria-checked", state.serviceConnected ? "true" : "false");
     if (dom.serviceToggleText) {
-      dom.serviceToggleText.textContent = state.serviceConnected ? "已连接" : "未连接";
+      dom.serviceToggleText.textContent = state.serviceConnected ? "Connected" : "Disconnected";
     }
   }
 
@@ -39,7 +39,7 @@ export function createServiceLifecycle({
     dom.serviceToggleBtn.classList.toggle("is-busy", busy);
     if (busy) {
       if (dom.serviceToggleText) {
-        dom.serviceToggleText.textContent = mode === "stop" ? "断开中..." : "连接中...";
+        dom.serviceToggleText.textContent = mode === "stop" ? "Disconnecting..." : "Connecting...";
       }
     } else {
       updateServiceToggle();
@@ -88,7 +88,7 @@ export function createServiceLifecycle({
   async function handleStartService(options = {}) {
     const { fromBootstrap = false } = options;
     if (fromBootstrap) {
-      notifyStartupState(true, "正在启动本地服务...");
+      notifyStartupState(true, "Starting local service...");
     }
     setServiceBusy(true, "start");
     const started = await startService(dom.serviceAddrInput.value, {
@@ -104,7 +104,7 @@ export function createServiceLifecycle({
     const probeId = state.serviceProbeId + 1;
     state.serviceProbeId = probeId;
     if (fromBootstrap) {
-      notifyStartupState(true, "正在等待服务响应...");
+      notifyStartupState(true, "Waiting for service response...");
     }
     const ok = await waitForConnection({ retries: 12, delayMs: 400, silent: true });
     if (state.serviceProbeId !== probeId) {
@@ -115,12 +115,12 @@ export function createServiceLifecycle({
     updateServiceToggle();
     if (!ok) {
       const reason = state.serviceLastError ? `：${state.serviceLastError}` : "";
-      setServiceHint(`连接失败${reason}，请检查端口或服务状态`, true);
+      setServiceHint(`Connection failed${reason}, please check the port or service status`, true);
       if (fromBootstrap) notifyStartupState(false);
       return false;
     }
     if (fromBootstrap) {
-      notifyStartupState(true, "正在加载账号与用量数据...");
+      notifyStartupState(true, "Loading account and usage data...");
     }
     await runStartupDataHydration();
     void maybeRefreshApiModelsCache?.();
@@ -144,7 +144,7 @@ export function createServiceLifecycle({
   async function handleServiceToggle() {
     if (state.serviceBusy) return;
     if (!isTauriRuntime()) {
-      setServiceHint("浏览器模式不支持启停服务，请手动启动 codexmanager-service", true);
+      setServiceHint("The browser mode does not support starting and stopping the service, please start it manually. codexmanager-service", true);
       updateServiceToggle();
       return;
     }
@@ -157,7 +157,7 @@ export function createServiceLifecycle({
 
   async function autoStartService() {
     if (!dom.serviceAddrInput) return;
-    notifyStartupState(true, "正在检查服务连接...");
+    notifyStartupState(true, "Checking service connection...");
     syncServiceAddrFromInput();
     const probeId = state.serviceProbeId + 1;
     state.serviceProbeId = probeId;
@@ -172,10 +172,10 @@ export function createServiceLifecycle({
     }
     if (ok) {
       updateServiceToggle();
-      notifyStartupState(true, "正在加载账号与用量数据...");
+      notifyStartupState(true, "Loading account and usage data...");
       await runStartupDataHydration();
       void maybeRefreshApiModelsCache?.();
-      // 中文注释：探活成功后立即复用统一定时器入口，避免“已连通但未启动自动刷新”的状态分叉。
+      // Chinese note: Immediately reuse the unified timer entrance after the detection is successful to avoid“Connected but automatic refresh not started”The state is bifurcated.
       ensureAutoRefreshTimer(state, async () => {
         await refreshAll({ refreshRemoteUsage: true, refreshRemoteModels: false });
         void maybeRefreshApiModelsCache?.();
@@ -186,7 +186,7 @@ export function createServiceLifecycle({
     if (!isTauriRuntime()) {
       notifyStartupState(false);
       updateServiceToggle();
-      setServiceHint("未检测到服务，请先启动 codexmanager-service", true);
+      setServiceHint("Service not detected, please start it first codexmanager-service", true);
       return false;
     }
     return handleStartService({ fromBootstrap: true });

@@ -1,9 +1,9 @@
 export const REASONING_OPTIONS = [
-  { value: "", label: "跟随请求等级" },
-  { value: "low", label: "低" },
-  { value: "medium", label: "中" },
-  { value: "high", label: "高" },
-  { value: "xhigh", label: "极高" },
+  { value: "", label: "follow request level" },
+  { value: "low", label: "Low" },
+  { value: "medium", label: "middle" },
+  { value: "high", label: "high" },
+  { value: "xhigh", label: "extremely high" },
 ];
 
 export function mapReasoningEffortToSelectValue(reasoningEffort) {
@@ -14,11 +14,11 @@ export function mapReasoningEffortToSelectValue(reasoningEffort) {
 
 export function getProtocolProfileLabel(protocolType) {
   if (protocolType === "azure_openai") {
-    return "Azure OpenAI 兼容";
+    return "Azure OpenAI compatible";
   }
   return protocolType === "anthropic_native"
-    ? "Claude Code 兼容"
-    : "OpenAI 兼容";
+    ? "Claude Code compatible"
+    : "OpenAI compatible";
 }
 
 export function getStatusViewModel(status) {
@@ -26,20 +26,20 @@ export function getStatusViewModel(status) {
   if (normalizedStatus === "active") {
     return {
       className: "status-ok",
-      label: "启用",
+      label: "enable",
       isDisabled: false,
     };
   }
   if (normalizedStatus === "disabled") {
     return {
       className: "status-bad",
-      label: "禁用",
+      label: "Disable",
       isDisabled: true,
     };
   }
   return {
     className: "status-unknown",
-    label: status || "未知",
+    label: status || "unknown",
     isDisabled: false,
   };
 }

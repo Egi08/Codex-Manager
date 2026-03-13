@@ -9,7 +9,7 @@ export async function withButtonBusy(button, busyText, task) {
   const originalMinWidth = button.style.minWidth;
   const currentWidth = Math.ceil(button.getBoundingClientRect().width || 0);
   if (currentWidth > 0) {
-    // 锁定按钮最小宽度，避免 loading 文案变化导致布局抖动。
+    // Lock button minimum width to avoid loading Changes in copywriting cause layout jitter.
     button.style.minWidth = `${currentWidth}px`;
   }
   button.dataset.busy = "1";

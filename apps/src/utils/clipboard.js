@@ -31,7 +31,7 @@ export async function copyText(value) {
       await navigator.clipboard.writeText(text);
       return true;
     } catch (_err) {
-      // 中文注释：浏览器权限策略在某些上下文会拒绝 clipboard API；这里回退到 execCommand 兼容旧环境。
+      // Chinese Note: Browser permission policy will deny in some contexts clipboard API; Return here to execCommand Compatible with older environments.
     }
   }
 

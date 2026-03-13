@@ -1,5 +1,5 @@
 function createAbortError(message) {
-  const msg = String(message || "操作已取消。");
+  const msg = String(message || "The operation has been cancelled.");
   try {
     return new DOMException(msg, "AbortError");
   } catch {
@@ -19,7 +19,7 @@ function isAbortError(err) {
 
 function createTimeoutError(timeoutMs) {
   const safe = Math.max(0, Math.floor(Number(timeoutMs) || 0));
-  const err = new Error(`请求超时（${safe}ms）`);
+  const err = new Error(`Request timeout (${safe}ms)`);
   err.name = "TimeoutError";
   return err;
 }
@@ -137,7 +137,7 @@ async function sleep(ms, signal) {
 
 async function runWithControl(task, options = {}) {
   if (typeof task !== "function") {
-    throw new Error("请求控制参数错误：缺少任务函数");
+    throw new Error("Request control parameter error: missing task function");
   }
   const signal = options.signal || undefined;
   const timeoutMs = Math.max(0, Math.floor(Number(options.timeoutMs) || 0));
@@ -156,7 +156,7 @@ async function runWithControl(task, options = {}) {
     }
     try {
       const requestPromise = Promise.resolve().then(task);
-      // 若被 signal/timeout 提前打断，确保原 promise 的 rejection 不会成为 unhandled。
+      // If signal/timeout Interrupt in advance to ensure that the original promise of rejection will not become unhandled.
       requestPromise.catch(() => {});
       const abort = createAbortPromise(signal);
       const timeout = createTimeoutPromise(timeoutMs);
@@ -186,13 +186,13 @@ async function runWithControl(task, options = {}) {
     }
   }
 
-  throw new Error("请求重试已耗尽");
+  throw new Error("Request retries exhausted");
 }
 
 async function fetchWithRetry(url, fetchOptions = {}, options = {}) {
   const fetchFn = options.fetch || globalThis.fetch;
   if (typeof fetchFn !== "function") {
-    throw new Error("当前环境不支持 fetch");
+    throw new Error("The current environment does not support fetch");
   }
   const signal = options.signal || undefined;
   const timeoutMs = Math.max(0, Math.floor(Number(options.timeoutMs) || 0));
@@ -248,7 +248,7 @@ async function fetchWithRetry(url, fetchOptions = {}, options = {}) {
     }
   }
 
-  throw new Error("网络请求重试已耗尽");
+  throw new Error("Network request retries exhausted");
 }
 
 export {

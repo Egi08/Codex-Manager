@@ -30,7 +30,7 @@ export function createApiKeyActions({
       renderApiKeyList();
       return true;
     } catch (err) {
-      showToast(`平台密钥刷新失败：${err instanceof Error ? err.message : String(err)}`, "error");
+      showToast(`Platform key refresh failed:${err instanceof Error ? err.message : String(err)}`, "error");
       return false;
     }
   };
@@ -46,19 +46,19 @@ export function createApiKeyActions({
       populateApiKeyModelSelect();
       renderApiKeyList();
       if (!silent) {
-        showToast("模型列表已刷新");
+        showToast("Model list has been refreshed");
       }
       return true;
     };
 
     if (busyTarget) {
-      return withButtonBusy(busyTarget, "刷新中...", runner);
+      return withButtonBusy(busyTarget, "Refreshing...", runner);
     }
     return runner();
   }
 
   async function createApiKey() {
-    await withButtonBusy(dom.submitApiKey, "创建中...", async () => {
+    await withButtonBusy(dom.submitApiKey, "Creating...", async () => {
       const ok = await ensureConnected();
       if (!ok) return;
       const modelSlug = dom.inputApiKeyModel.value || null;
@@ -87,9 +87,9 @@ export function createApiKeyActions({
       dom.apiKeyValue.value = res && res.key ? res.key : "";
       closeApiKeyModal?.();
       if (await refreshApiKeyList()) {
-        showToast("平台密钥创建成功");
+        showToast("Platform key created successfully");
       } else {
-        showToast("平台密钥已创建，但列表刷新失败", "error");
+        showToast("Platform key created but list refresh failed", "error");
       }
     });
   }
@@ -97,21 +97,21 @@ export function createApiKeyActions({
   async function deleteApiKey(item) {
     if (!item || !item.id) return;
     const confirmed = await showConfirmDialog({
-      title: "删除平台密钥",
-      message: `确定删除平台密钥 ${item.id} 吗？`,
-      confirmText: "删除",
-      cancelText: "取消",
+      title: "Delete platform key",
+      message: `Confirm to delete platform key ${item.id} ?`,
+      confirmText: "delete",
+      cancelText: "Cancel",
     });
     if (!confirmed) return;
     const ok = await ensureConnected();
     if (!ok) return;
     const res = await apiClient.serviceApiKeyDelete(item.id);
     if (res && res.ok === false) {
-      showToast(res.error || "平台密钥删除失败", "error");
+      showToast(res.error || "Platform key deletion failed", "error");
       return;
     }
     if (await refreshApiKeyList()) {
-      showToast("平台密钥已删除");
+      showToast("Platform key deleted");
     }
   }
 
@@ -127,11 +127,11 @@ export function createApiKeyActions({
       result = await apiClient.serviceApiKeyDisable(item.id);
     }
     if (result && result.ok === false) {
-      showToast(result.error || "平台密钥状态更新失败", "error");
+      showToast(result.error || "Platform key status update failed", "error");
       return;
     }
     if (await refreshApiKeyList()) {
-      showToast(isDisabled ? "平台密钥已启用" : "平台密钥已禁用");
+      showToast(isDisabled ? "Platform key is enabled" : "Platform key disabled");
     }
   }
 
@@ -147,7 +147,7 @@ export function createApiKeyActions({
       staticHeadersJson: item.staticHeadersJson || null,
     });
     if (res && res.ok === false) {
-      showToast(res.error || "模型配置保存失败", "error");
+      showToast(res.error || "Model configuration failed to save", "error");
       return;
     }
     await refreshApiKeyList();
@@ -155,20 +155,20 @@ export function createApiKeyActions({
 
   async function copyApiKey(item, button) {
     if (!item || !item.id) return;
-    await withButtonBusy(button, "复制中...", async () => {
+    await withButtonBusy(button, "Copying...", async () => {
       const ok = await ensureConnected();
       if (!ok) return;
       const res = await apiClient.serviceApiKeyReadSecret(item.id);
       const secret = res && typeof res.key === "string" ? res.key.trim() : "";
       if (!secret) {
-        showToast("该密钥创建于旧版本，无法找回明文，请删除后重新创建", "error");
+        showToast("This key was created in an old version and the plaintext cannot be retrieved. Please delete it and create it again.", "error");
         return;
       }
       const copied = await copyText(secret);
       if (copied) {
-        showToast("完整密钥已复制");
+        showToast("Full key copied");
       } else {
-        showToast("复制失败，请重试", "error");
+        showToast("Copy failed, please try again", "error");
       }
     });
   }

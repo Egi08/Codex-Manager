@@ -249,7 +249,7 @@ function createRequestLogLayout() {
 function makeLog(index, statusCode = 200) {
   return {
     createdAt: 1735689600000 + index * 1000,
-    accountLabel: `账号${index}`,
+    accountLabel: `account${index}`,
     accountId: `acc-${index}`,
     keyId: `key-${index}`,
     method: "GET",
@@ -308,7 +308,7 @@ test("renderRequestLogs keeps status filter behavior", () => {
     assert.equal(renderedRows.length, 2);
     assert.equal(renderedRows[0].children[7].textContent, "500");
     assert.equal(renderedRows[1].children[7].textContent, "503");
-    assert.equal(renderedRows[0].children[1].textContent, "账号2acc-2");
+    assert.equal(renderedRows[0].children[1].textContent, "account2acc-2");
   } finally {
     globalThis.document = previousDocument;
     dom.requestLogRows = previousRowsEl;
@@ -504,7 +504,7 @@ test("request log copy uses delegated tbody click handler", async () => {
 
     await rows.dispatch("click", { target: copyButton });
     assert.equal(copied, "/v1/request/1");
-    assert.equal(copyButton.textContent, "已复制");
+    assert.equal(copyButton.textContent, "Copied");
   } finally {
     Object.defineProperty(globalThis, "navigator", {
       configurable: true,
@@ -562,9 +562,9 @@ test("renderRequestLogs shows trace and route metadata, and copy prefers origina
     assert.ok(accountTrace);
     assert.equal(accountTrace.textContent, "trace trc_21");
     assert.ok(routeMeta);
-    assert.match(routeMeta.textContent, /转发 \/v1\/responses/);
-    assert.match(routeMeta.textContent, /适配 OpenAIChatCompletionsJson/);
-    assert.match(routeMeta.textContent, /上游 默认/);
+    assert.match(routeMeta.textContent, /Forward \/v1\/responses/);
+    assert.match(routeMeta.textContent, /adaptation OpenAIChatCompletionsJson/);
+    assert.match(routeMeta.textContent, /upstream default/);
     assert.equal(pathText.textContent, "/v1/chat/completions");
 
     await rows.dispatch("click", { target: copyButton });

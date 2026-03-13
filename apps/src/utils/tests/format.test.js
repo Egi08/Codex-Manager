@@ -30,7 +30,7 @@ test("calcAvailability treats fully missing secondary fields as single-window av
   };
   const result = calcAvailability(usage);
   assert.equal(result.level, "ok");
-  assert.equal(result.text, "单窗口可用");
+  assert.equal(result.text, "Single window available");
 });
 
 test("calcAvailability prefers backend availabilityStatus mapping when present", () => {
@@ -43,7 +43,7 @@ test("calcAvailability prefers backend availabilityStatus mapping when present",
   };
   const result = calcAvailability(usage);
   assert.equal(result.level, "ok");
-  assert.equal(result.text, "单窗口可用");
+  assert.equal(result.text, "Single window available");
 });
 
 test("calcAvailability maps backend unavailable status to unified label", () => {
@@ -56,7 +56,7 @@ test("calcAvailability maps backend unavailable status to unified label", () => 
   };
   const result = calcAvailability(usage);
   assert.equal(result.level, "bad");
-  assert.equal(result.text, "不可用");
+  assert.equal(result.text, "Not available");
 });
 
 test("calcAvailability prefers inactive account status before usage snapshot", () => {
@@ -69,7 +69,7 @@ test("calcAvailability prefers inactive account status before usage snapshot", (
   };
   const result = calcAvailability(usage, { status: "inactive" });
   assert.equal(result.level, "bad");
-  assert.equal(result.text, "不可用");
+  assert.equal(result.text, "Not available");
 });
 
 test("calcAvailability treats partial secondary fields as unavailable", () => {
@@ -92,7 +92,7 @@ test("calcAvailability keeps primary exhausted unavailable even in single-window
   };
   const result = calcAvailability(usage);
   assert.equal(result.level, "warn");
-  assert.equal(result.text, "5小时已用尽");
+  assert.equal(result.text, "5 hourss have been exhausted");
 });
 
 test("calcAvailability keeps ok when both windows present and under limit", () => {
@@ -217,8 +217,8 @@ test("formatTs supports custom empty label", () => {
 test("formatResetLabel does not duplicate month unit", () => {
   const futureTs = Math.floor(Date.now() / 1000) + (30 * 24 * 60 * 60);
   const label = formatResetLabel(futureTs);
-  assert.equal(label.includes("月月"), false);
-  assert.match(label, /^重置：\d+月\d+日 \d{2}:\d{2}$/);
+  assert.equal(label.includes("month after month"), false);
+  assert.match(label, /^Reset:\d+moon\d+day \d{2}:\d{2}$/);
 });
 
 test("formatCompactNumber renders K/M suffixes for large values", () => {

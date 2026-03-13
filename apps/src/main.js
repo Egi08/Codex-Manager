@@ -142,7 +142,7 @@ async function enforceBrowserWebPasswordGate() {
 function normalizeErrorMessage(err) {
   const raw = String(err && err.message ? err.message : err).trim();
   if (!raw) {
-    return "未知错误";
+    return "unknown error";
   }
   return raw.length > 120 ? `${raw.slice(0, 120)}...` : raw;
 }
@@ -492,7 +492,7 @@ async function refreshPageDataForView(page = state.currentPage, options = {}) {
   } catch (err) {
     console.error(`[page-data] ${page} refresh failed`, err);
     if (!silent) {
-      showToast(`页面数据刷新失败：${normalizeErrorMessage(err)}`, "error");
+      showToast(`Page data refresh failed:${normalizeErrorMessage(err)}`, "error");
     }
     return false;
   }

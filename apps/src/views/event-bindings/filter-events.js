@@ -59,7 +59,7 @@ export function bindFilterEvents({
       accountRenderTaskScheduled = false;
       renderAccountsView();
     };
-    // 中文注释：renderAccountsView 内部已做“合帧渲染”调度；这里用微任务去重即可，避免额外 rAF 带来多一帧延迟。
+    // Chinese note:renderAccountsView Already done internally“Frame rendering”Scheduling; here you can use microtasks to remove duplicates to avoid extra rAF Brings one more frame of delay.
     if (typeof queueMicrotask === "function") {
       queueMicrotask(flush);
       return;

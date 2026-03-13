@@ -96,8 +96,8 @@ export function syncAccountSelectionControls(accounts) {
     const count = selectedIds.size;
     dom.deleteSelectedAccountsBtn.disabled = count === 0;
     dom.deleteSelectedAccountsBtn.textContent = count > 0
-      ? `删除选中账号（${count}）`
-      : "删除选中账号";
+      ? `Delete selected account (${count})`
+      : "Delete selected account";
   }
 }
 

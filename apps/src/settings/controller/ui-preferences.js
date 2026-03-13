@@ -119,15 +119,15 @@ export function createUiPreferencesController(deps = {}) {
       syncLightweightModeOnCloseToTrayAvailability();
       if (!silent) {
         if (normalized && !applied && !supported) {
-          showToast("系统托盘不可用，无法启用关闭时最小化到托盘", "error");
+          showToast("System tray is unavailable, cannot enable minimizing to tray on shutdown", "error");
         } else {
-          showToast(applied ? "已开启：关闭窗口将最小化到托盘" : "已关闭：关闭窗口将直接退出");
+          showToast(applied ? "Enabled: Closing the window will minimize it to the tray" : "Closed: closing the window will exit directly");
         }
       }
       return Boolean(applied);
     } catch (err) {
       if (!silent) {
-        showToast(`设置失败：${normalizeErrorMessage(err)}`, "error");
+        showToast(`Setup failed:${normalizeErrorMessage(err)}`, "error");
       }
       throw err;
     }
@@ -155,14 +155,14 @@ export function createUiPreferencesController(deps = {}) {
       if (!silent) {
         showToast(
           applied
-            ? "已开启：关闭到托盘时会释放窗口内存，再次打开会稍慢"
-            : "已关闭：托盘隐藏时继续保留窗口内存，再次打开更快",
+            ? "Enabled: When closing to the tray, the window memory will be released, and opening it again will be slightly slower."
+            : "Closed: Keep the window memory when the tray is hidden, and open it again faster",
         );
       }
       return applied;
     } catch (err) {
       if (!silent) {
-        showToast(`设置失败：${normalizeErrorMessage(err)}`, "error");
+        showToast(`Setup failed:${normalizeErrorMessage(err)}`, "error");
       }
       throw err;
     }
@@ -216,8 +216,8 @@ export function createUiPreferencesController(deps = {}) {
     card.innerHTML = `
     <div class="panel-header">
       <div>
-        <h3>视觉性能</h3>
-        <p>减少模糊/透明特效，降低掉帧</p>
+        <h3>visual performance</h3>
+        <p>reduce blur/Transparent effects to reduce frame drops</p>
       </div>
     </div>
     <div class="settings-row">
@@ -226,10 +226,10 @@ export function createUiPreferencesController(deps = {}) {
         <span class="switch-track" aria-hidden="true">
           <span class="switch-thumb"></span>
         </span>
-        <span>性能模式/低透明度</span>
+        <span>Performance mode/low transparency</span>
       </label>
     </div>
-    <div class="hint">开启后会关闭/降级 blur、backdrop-filter 等效果（更省 GPU，但质感会更“硬”）。</div>
+    <div class="hint">Will turn off after turning on/Downgrade blur,backdrop-filter and other effects (more savings) GPU, but the texture will be better“hard”).</div>
   `;
 
     const themeCard = doc.getElementById("themePanel")?.closest(".settings-card");

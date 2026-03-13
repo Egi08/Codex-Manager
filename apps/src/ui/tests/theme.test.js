@@ -80,7 +80,7 @@ test("createThemeController registers dark theme and keeps fallback logic", () =
 
     controller.setTheme("dark");
     assert.equal(globalThis.document.body.dataset.theme, "dark");
-    assert.match(themeToggle.textContent, /暗夜黑/);
+    assert.match(themeToggle.textContent, /dark night black/);
     assert.equal(persistedThemes.at(-1), "dark");
     assert.equal(themePanel.buttons.find((button) => button.dataset.theme === "dark")?.classList.contains("is-active"), true);
 
